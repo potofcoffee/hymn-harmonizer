@@ -22,7 +22,7 @@ Evaluate manualiter/pedaliter modes, keyboard and pedal ranges, hand spans, clar
 
 ## Guitar
 
-Separate abstract chord symbols from realizable string/fret shapes. Assess open shapes, barre demands, voicing range, fret span, finger count, transitions, tuning, alternate tuning (later), and capo. Capo recommendations must preserve sounding key; output can show shapes and sounding chords. Beginners should have fewer changes and simpler shapes, and may deliberately omit extensions where permitted.
+Separate abstract chord symbols from realizable string/fret shapes. M3 generates shapes from standard tuning (E2 A2 D3 G3 B3 E4, low to high) and checks fret range, span, one-finger-per-distinct-fret feasibility, minimum played strings, and membership in the chord's tone set. A shared fret is treated as a possible barre and contributes to a documented soft cost, not a verified fingering. Capo recommendations are chosen jointly with shapes because transitions matter; capo `c` turns a written root pitch class `w` into sounding pitch class `(w + c) % 12`, so the sounding key is preserved by construction. Output distinguishes the written shape label from the caller's spelled sounding chord. `simple`, `standard` and `advanced` profiles bound fret range, span, capo range and shape budgets; they never silently downgrade a hard constraint. Harmonic rhythm stays exactly as supplied, and only contiguous identical chords may be merged. Alternate tunings, slash bass, inversions, strumming patterns and true barre fingerings remain future work.
 
 ## Historical and modern styles
 

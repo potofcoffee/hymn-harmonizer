@@ -1,3 +1,4 @@
+import { QUALITY_SUFFIX } from './guitar-labels.js';
 import { classifyMelodyTones } from '../analysis/non-chord-tone.js';
 import type { ToneClassification } from '../analysis/non-chord-tone.js';
 import { validateMelody } from '../core/melody.js';
@@ -45,20 +46,6 @@ export interface GuitarSymbolRealization {
   readonly score: RealizationScore;
   readonly diagnostics: readonly OtherNonChordToneDiagnostic[];
 }
-
-const QUALITY_SUFFIX: Readonly<Record<TimedChord['quality'], string>> = {
-  major: '',
-  minor: 'm',
-  diminished: 'dim',
-  augmented: 'aug',
-  sus2: 'sus2',
-  sus4: 'sus4',
-  'major-seventh': 'maj7',
-  'dominant-seventh': '7',
-  'minor-seventh': 'm7',
-  'diminished-seventh': 'dim7',
-  'half-diminished-seventh': 'm7b5',
-};
 
 function chordLabel(chord: TimedChord): string {
   const root = pitchToString(chord.root).replace(/-?\d+$/, '');

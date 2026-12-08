@@ -31,12 +31,14 @@ Completed in the M1 implementation commit. The original fixture verifies preserv
 - Implement bounded deterministic top-K search with scoring explanations and unsatisfiable errors.
 - Exit: several distinct fixture phrases yield legal, musically credible alternatives with preserved melody.
 
-## M3 — Guitar arrangements
+## M3 — Guitar arrangements — complete
 
 - String/fret voicing library and validation for standard tuning.
 - Beginner/standard/advanced levels; configurable chord simplification and harmonic rhythm.
 - Capo selection and sequence-level shape/transition optimization; German and international chord labels.
 - Exit: chord symbols have physically playable shapes, and all capo suggestions preserve sounding harmony.
+
+Completed in the M3 implementation commit. `generateGuitarShapes`, `arrangeGuitar`, immutable guitar profiles, `STANDARD_TUNING`, `GUITAR_WEIGHTS`, and both label policies are exported from the package root. The original fixture verifies playable shapes, capo sounding identity, exact timing, repeatability and serialized results. Playability is validated by fret/span/finger/string rules and tone membership, not by human musician review. See [ADR 0006](adr/0006-guitar-voicing-and-capo.md).
 
 ## M4 — SATB
 
@@ -65,7 +67,7 @@ Completed in the M1 implementation commit. The original fixture verifies preserv
 
 ## Starting instructions for Codex
 
-**Next task: implement M3 only.** Keep progression search separate from supplied-chord realization. Do not bundle SATB, organ, or adapters into guitar voicing work.
+**Next task: implement M4 only.** Keep SATB separate from guitar voicing and progression search. Do not bundle organ or adapters into SATB work.
 
 ## Deliberate open decisions
 

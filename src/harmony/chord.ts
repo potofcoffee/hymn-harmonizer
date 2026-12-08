@@ -35,6 +35,23 @@ export interface TimedChord {
 const MAX_CHORD_EVENTS = 4096;
 const ZERO = createExactTime(0, 1);
 
+/** Semitone tone sets relative to the root, shared by analysis and voicing. */
+export const CHORD_INTERVALS: Readonly<
+  Record<ChordQuality, readonly number[]>
+> = Object.freeze({
+  major: Object.freeze([0, 4, 7]),
+  minor: Object.freeze([0, 3, 7]),
+  diminished: Object.freeze([0, 3, 6]),
+  augmented: Object.freeze([0, 4, 8]),
+  sus2: Object.freeze([0, 2, 7]),
+  sus4: Object.freeze([0, 5, 7]),
+  'major-seventh': Object.freeze([0, 4, 7, 11]),
+  'dominant-seventh': Object.freeze([0, 4, 7, 10]),
+  'minor-seventh': Object.freeze([0, 3, 7, 10]),
+  'diminished-seventh': Object.freeze([0, 3, 6, 9]),
+  'half-diminished-seventh': Object.freeze([0, 3, 6, 10]),
+});
+
 export function isChordQuality(value: unknown): value is ChordQuality {
   return (
     value === 'major' ||

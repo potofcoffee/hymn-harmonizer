@@ -18,7 +18,7 @@ import {
 } from '../core/time.js';
 import type { ExactTime } from '../core/time.js';
 import { validateRecord } from '../core/validation.js';
-import { isChordQuality } from './chord.js';
+import { CHORD_INTERVALS, isChordQuality } from './chord.js';
 import type { ChordQuality, TimedChord } from './chord.js';
 
 /** A hard chord spelling/quality constraint at a melody note onset. */
@@ -157,19 +157,6 @@ const MINOR_QUALITIES: readonly ChordQuality[] = [
 ];
 const MAJOR_DEGREES = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'] as const;
 const MINOR_DEGREES = ['i', 'ii°', 'III', 'iv', 'V', 'VI', 'vii°'] as const;
-const CHORD_INTERVALS: Readonly<Record<ChordQuality, readonly number[]>> = {
-  major: [0, 4, 7],
-  minor: [0, 3, 7],
-  diminished: [0, 3, 6],
-  augmented: [0, 4, 8],
-  sus2: [0, 2, 7],
-  sus4: [0, 5, 7],
-  'major-seventh': [0, 4, 7, 11],
-  'dominant-seventh': [0, 4, 7, 10],
-  'minor-seventh': [0, 3, 7, 10],
-  'diminished-seventh': [0, 3, 6, 9],
-  'half-diminished-seventh': [0, 3, 6, 10],
-};
 
 function parseBoundedInteger(
   input: unknown,

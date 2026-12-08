@@ -2,17 +2,22 @@
 
 Profiles should be typed, versioned and serializable where possible. Each profile specifies harmonic vocabulary, harmonic-rhythm preferences, dissonance handling, cadential grammar, hard constraints and weighted preferences.
 
-## Initial candidate profiles
+## Guitar profiles (implemented in M3)
 
-| Target | Profile        | Priorities                                                                            |
-| ------ | -------------- | ------------------------------------------------------------------------------------- |
-| Guitar | simple         | Familiar open-position shapes, limited changes, manageable transitions, optional capo |
-| Guitar | standard       | More inversions and sevenths when musically useful, playable shapes                   |
-| Guitar | advanced       | Extended chords, richer harmonic rhythm, more complex shapes                          |
-| SATB   | traditional    | Singable four-part homophony, careful voice leading                                   |
-| Organ  | congregational | Clear melody, mostly steady chordal rhythm, easy manual/pedal realization             |
-| Organ  | manualiter     | No pedal, bounded hand span and playable keyboard voicings                            |
-| Organ  | festive        | Richer cadential/color options while preserving congregational support                |
+| Profile  | maxFret | maxSpan | maxCapo | Absolute fret ceiling | Shapes/chord | Beam | Candidates |
+| -------- | ------- | ------- | ------- | --------------------- | ------------ | ---- | ---------- |
+| simple   | 7       | 3       | 7       | 19                    | 6            | 16   | 5          |
+| standard | 12      | 4       | 12      | 24                    | 8            | 16   | 5          |
+| advanced | 12      | 6       | 12      | 24                    | 10           | 24   | 8          |
+
+All profiles require at least three played strings and at most four distinct fretted frets. They share the cost weights in `GUITAR_WEIGHTS`; differences are hard physical limits and search budgets, never silent rule relaxations. Callers may override shape constraints and option bounds explicitly; bad bounds are rejected. Profiles do not rewrite supplied harmonic rhythm. SATB and organ profiles below remain proposed.
+
+| Target | Profile        | Priorities                                                                |
+| ------ | -------------- | ------------------------------------------------------------------------- |
+| SATB   | traditional    | Singable four-part homophony, careful voice leading                       |
+| Organ  | congregational | Clear melody, mostly steady chordal rhythm, easy manual/pedal realization |
+| Organ  | manualiter     | No pedal, bounded hand span and playable keyboard voicings                |
+| Organ  | festive        | Richer cadential/color options while preserving congregational support    |
 
 ## Later profiles
 
@@ -26,4 +31,4 @@ Never convert a forbidden harmonic event into a permitted one by silently downgr
 
 ## Guitar capo semantics
 
-Distinguish sounding chord (e.g. E-flat major) and played shape (C major with capo at fret 3). Optimize the set of chord shapes and their transitions jointly, not each chord independently. A capo may reduce barre difficulty but is not universally optimal; rank alternatives based on profile and instrument configuration.
+Distinguish sounding chord (e.g. E-flat major) and played shape (C major with capo at fret 3). M3 implements this: for capo `c`, shapes are generated for written root pitch class `(soundingRoot - c + 12) % 12`, and the result carries both `shapeLabel` and `soundingLabel`. Optimize the set of chord shapes and their transitions jointly, not each chord independently. A capo is penalized per fret, so it is suggested when it materially reduces shape/transition cost, not universally. German B/H is only an output spelling policy: B means B-flat and H means B natural, with no pitch-class change.

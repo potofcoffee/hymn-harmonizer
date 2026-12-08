@@ -1,6 +1,7 @@
 import { ValidationError } from '../core/errors.js';
 import { pitchClass, pitchHeight } from '../core/pitch.js';
 import type { MelodyEvent, MelodyNote } from '../core/melody.js';
+import { CHORD_INTERVALS } from '../harmony/chord.js';
 import type { TimedChord } from '../harmony/chord.js';
 import { addExactTime, compareExactTime } from '../core/time.js';
 
@@ -15,22 +16,6 @@ export interface ClassifiedMelodyTone {
   readonly pitch: MelodyNote['pitch'];
   readonly classification: ToneClassification;
 }
-
-const CHORD_INTERVALS: Readonly<
-  Record<TimedChord['quality'], readonly number[]>
-> = {
-  major: [0, 4, 7],
-  minor: [0, 3, 7],
-  diminished: [0, 3, 6],
-  augmented: [0, 4, 8],
-  sus2: [0, 2, 7],
-  sus4: [0, 5, 7],
-  'major-seventh': [0, 4, 7, 11],
-  'dominant-seventh': [0, 4, 7, 10],
-  'minor-seventh': [0, 3, 7, 10],
-  'diminished-seventh': [0, 3, 6, 9],
-  'half-diminished-seventh': [0, 3, 6, 10],
-};
 
 function isNearStep(left: bigint, right: bigint): boolean {
   const distance = left >= right ? left - right : right - left;

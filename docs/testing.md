@@ -12,12 +12,14 @@ The M1 fixture `tests/fixtures/m1-original-fragment.json` is also original CC0 t
 
 The M2 fixtures `tests/fixtures/m2-original-major.json` and `tests/fixtures/m2-original-minor.json` are original CC0 phrases with provenance metadata. Integration assertions check at least three alternatives per phrase, repeatability, preserved melody and total harmonic duration. These are automated invariant fixtures, not musician-reviewed golden harmonizations.
 
+The M3 fixture `tests/fixtures/m3-original-guitar.json` is an original CC0 four-bar phrase with provenance metadata. Integration assertions check at least three ranked arrangements, preserved exact chord timing, played-shape/sounding-pitch-class identity under every capo, repeatability, JSON round trips, and a melody -> generated progression -> guitar arrangement path. It verifies invariants only; no musician has reviewed playability or musical quality.
+
 ## Required automated tests
 
 1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.
 2. **Input:** malformed and overlapping events, impossible durations, invalid key/meter, contradictory fixed chords.
 3. **Harmony:** passing notes do not force spurious changes; cadence recognition; stable candidate ordering; pinned chords honored; M2 fixture alternatives retain melody and duration.
-4. **Guitar:** actual playable string/fret assignments; tuning, capo pitch identity, chord-shape difficulty, transitions and beginner simplification.
+4. **Guitar:** actual playable string/fret assignments; tuning, capo pitch identity, chord-shape difficulty, transitions and beginner simplification. M3 tests assert all sounded pitch classes belong to the requested chord, that every shape includes the root, that fret/span/finger/string hard bounds hold, that `(writtenRoot + capo) % 12 === soundingRoot`, and that impossible or fixed-capo cases return structured diagnostics.
 5. **SATB:** melody preservation, voice ranges/ordering, parallels, tendency-tone handling, chord completeness and diagnostics.
 6. **Organ:** pedal/manual limits, hand-span and melodic clarity.
 7. **Determinism:** same input and policy -> identical ordered results; seed recorded when relevant.

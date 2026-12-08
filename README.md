@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: M2 automatic tonal progression generation implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, and bounded ranked diatonic-triad progression search. Physical guitar voicings, SATB, and organ arrangements remain future work.
+**Status: M3 guitar arrangements implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, and physically validated standard-tuning guitar shapes with capo and notation policies. SATB and organ arrangements remain future work.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -114,7 +114,7 @@ result.guitarSymbols[0]?.symbol; // 'C'
 result.score.fitScore; // 100
 ```
 
-Pitch spelling is retained independently from pitch-class comparison. Exact time is represented as a reduced safe-integer numerator and positive denominator. Supplied-chord realization preserves supplied symbols and reports tone classifications, fit score, and diagnostics. Automatic progression generation analyzes major/minor evidence, accepts hard key hints and phrase endings, avoids default changes on recognized passing/neighbor tones, and returns bounded alternatives with decomposed scores. Its scoring is a documented heuristic, not confidence or a claim of artistic quality. Generated harmony is limited to diatonic triads (with a raised leading-tone dominant vocabulary in minor); it does not infer suspensions, richer harmonic grammar, or stylistic correctness. Chord symbols do not imply playable guitar fingering. See [the ADRs](docs/adr/) for data, score and error contracts.
+Pitch spelling is retained independently from pitch-class comparison. Exact time is represented as a reduced safe-integer numerator and positive denominator. Supplied-chord realization preserves supplied symbols and reports tone classifications, fit score, and diagnostics. Automatic progression generation analyzes major/minor evidence, accepts hard key hints and phrase endings, avoids default changes on recognized passing/neighbor tones, and returns bounded alternatives with decomposed scores. Its scoring is a documented heuristic, not confidence or a claim of artistic quality. Generated harmony is limited to diatonic triads (with a raised leading-tone dominant vocabulary in minor); it does not infer suspensions, richer harmonic grammar, or stylistic correctness. M1 chord symbols alone do not imply playable guitar fingering; M3 adds separately validated fret/string shapes. See [the ADRs](docs/adr/) for data, score and error contracts.
 
 ```ts
 import {
@@ -150,6 +150,46 @@ if (result.status === 'success') {
 ```
 
 Search defaults and score weights are specified in [ADR 0005](docs/adr/0005-tonal-progression-search.md). No human musician review has been performed for M2 fixtures; they verify invariants and repeatability only.
+
+### Guitar voicings and capo
+
+```ts
+import {
+  arrangeGuitar,
+  createExactTime,
+  createSpelledPitch,
+} from '@potofcoffee/hymn-harmonizer';
+
+const result = arrangeGuitar({
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  chords: [
+    {
+      root: createSpelledPitch({ letter: 'C', accidental: 0, octave: 3 }),
+      quality: 'major',
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  profile: 'simple',
+  notation: 'german',
+});
+
+if (result.status === 'success') {
+  const event = result.candidates[0]?.events[0];
+  event?.shapeLabel; // canonical label of the played shape
+  event?.soundingLabel; // caller's spelled sounding chord
+  result.candidates[0]?.capo; // 0–7 for the simple profile
+}
+```
+
+The arranger never changes sounding harmony: `(writtenRoot pitch class + capo) % 12 === soundingRoot pitch class` for every event. Shapes are enumerated from standard tuning with explicit fret, span, finger-count and string-count limits; a chord with no playable shape returns an `unsatisfiable` diagnostic. Weights, profile limits and German/international spelling are specified in [ADR 0006](docs/adr/0006-guitar-voicing-and-capo.md). The M3 fixture is an automated invariant check, not musician-reviewed.
 
 ## Licensing
 

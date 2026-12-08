@@ -1,6 +1,6 @@
 # Architecture and data model
 
-**M2 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, and bounded diatonic progression search are implemented. Physical guitar voicing, SATB, organ and adapters remain proposed.
+**M3 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, bounded diatonic progression search, and physically validated standard-tuning guitar voicings with capo and notation policies are implemented. SATB, organ and adapters remain proposed.
 
 ## Separation of concerns
 
@@ -31,13 +31,15 @@ M1 adds `validateMelody`, `validateChordSequence`, and `realizeGuitarSymbols` at
 
 German B/H versus international B/B-flat is a notation option, not an internal pitch-system change.
 
-M2 keeps automatic harmony selection separate from supplied-chord realization. `analysis/key-analysis.ts` validates melody and phrase evidence and ranks spelled major/minor hypotheses; `harmony/progression-search.ts` builds triad vocabularies and performs deterministic bounded beam search. It returns explicit score components and structured unsatisfiable results. See [ADR 0005](adr/0005-tonal-progression-search.md) for limits, weights, defaults, and supported grammar.
+M2 keeps automatic harmony selection separate from supplied-chord realization. `analysis/key-analysis.ts` validates melody and phrase evidence and ranks spelled major/minor hypotheses; `harmony/progression-search.ts` builds triad vocabularies and performs deterministic bounded beam search. It returns explicit score components and structured unsatisfiable results. See [ADR 0005](adr/0005-tonal-progression-search.md) for limits, weights, defaults, and supported grammar. Chord tone sets are centralized in `harmony/chord.ts` as `CHORD_INTERVALS` and reused by analysis, progression search and voicing.
+
+M3 keeps instrument realization separate from harmony choice. `arrangement/guitar-shapes.ts` enumerates and validates capo-relative fret patterns from `STANDARD_TUNING`, exposing cost and transition helpers; `arrangement/guitar-labels.ts` implements international and German output spelling; `profiles/guitar-profiles.ts` holds immutable hard limits and search budgets; `arrangement/guitar-arranger.ts` runs bounded capo/shape beam search over fixed timed chords. The arranger never retimes or rewrites harmony; it merges only contiguous identical chords. See [ADR 0006](adr/0006-guitar-voicing-and-capo.md) for playability rules, capo semantics, weights and diagnostics.
 
 ## Provisional interfaces
 
 - `analyzeMelody(melody, options)`
 - `generateProgressions(melody, constraints, options)`
-- `arrangeGuitar(melody, progression, profile)`
+- `arrangeGuitar(melody, progression, profile)` — implemented in M3 as `arrangeGuitar(input)` with a validated melody, fixed timed chords, profile, notation and optional capo/constraints.
 - `harmonizeSATB(melody, progression, profile)`
 - `arrangeOrgan(melody, progression, profile)`
 - `harmonize({ melody, target, profile, options })`
