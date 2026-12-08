@@ -49,11 +49,13 @@ Completed in the M3 implementation commit. `generateGuitarShapes`, `arrangeGuita
 
 Completed in the M4 implementation commit. `harmonizeSATB`, `spellChordTone`, immutable SATB profiles, `SATB_WEIGHTS` and the rule evaluator are exported from the package root. All ranked candidates satisfy configured hard rules; the original CC0 fixture verifies fixed soprano, exact timing, chord tones, ranges, ordering and absence of parallel perfects. **The human-reviewed golden-example exit criterion is not met**: no musician has reviewed the fixture, so automated invariant checks stand in for it and human review remains outstanding. See [ADR 0007](adr/0007-satb-voice-leading.md).
 
-## M5 — Organ
+## M5 — Organ — complete
 
 - Manualiter and manual/pedal arrangements; test ergonomic spans and pedal movement.
 - Congregational settings prioritize clear melody and supportive harmony.
 - Exit: playable fixture settings documented, including specific known limitations.
+
+Completed in the M5 implementation commit. `arrangeOrgan`, immutable organ profiles, `ORGAN_WEIGHTS` and the pure organ rule evaluator are exported from the package root. The original CC0 fixture verifies fixed melody, exact timing, chord-tone pedal notes, hand ranges/spans/ordering, repeatability and serialized results. Known limitations are documented in [ADR 0008](adr/0008-organ-ergonomics.md): no registration, fingerings, toe-heel technique, ties or phrase-aware pedaling, and no organist has played or reviewed the fixture.
 
 ## M6 — Portability and adapters
 
@@ -69,7 +71,7 @@ Completed in the M4 implementation commit. `harmonizeSATB`, `spellChordTone`, im
 
 ## Starting instructions for Codex
 
-**Next task: implement M5 only.** Keep organ separate from SATB, guitar voicing and adapters. Do not bundle adapters into organ work.
+**Next task: implement M6 only.** Add adapters incrementally with robust parsing/export tests; do not change the established harmony or arrangement cores.
 
 ## Deliberate open decisions
 

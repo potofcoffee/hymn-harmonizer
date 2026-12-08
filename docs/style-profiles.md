@@ -20,13 +20,17 @@ All profiles require at least three played strings and at most four distinct fre
 | traditional | 16   | 5          | soft    | soft    | hard      | soft            | hard                 | soft             |
 | strict      | 24   | 8          | hard    | hard    | hard      | hard            | hard                 | hard             |
 
-Range and crossing are hard in all three profiles; large leaps are soft and leading-tone resolution is soft in `traditional`/`strict`, disabled in `simple`. These are rule policies, not claims of historical authenticity. An explicit `keyHint` is recommended when the progression does not begin on the tonic. Organ profiles below remain proposed.
+Range and crossing are hard in all three profiles; large leaps are soft and leading-tone resolution is soft in `traditional`/`strict`, disabled in `simple`. These are rule policies, not claims of historical authenticity. An explicit `keyHint` is recommended when the progression does not begin on the tonic.
 
-| Target | Profile        | Priorities                                                                |
-| ------ | -------------- | ------------------------------------------------------------------------- |
-| Organ  | congregational | Clear melody, mostly steady chordal rhythm, easy manual/pedal realization |
-| Organ  | manualiter     | No pedal, bounded hand span and playable keyboard voicings                |
-| Organ  | festive        | Richer cadential/color options while preserving congregational support    |
+## Organ profiles (implemented in M5)
+
+| Profile        | Pedal | Right-hand chord tones | Left-hand tones | Pedal tones | Right span | Left span | Beam | Candidates |
+| -------------- | ----- | ---------------------- | --------------- | ----------- | ---------- | --------- | ---- | ---------- |
+| congregational | yes   | 0                      | 2               | root/fifth  | 12         | 12        | 16   | 5          |
+| manualiter     | no    | 0–1                    | 2               | none        | 12         | 10        | 16   | 5          |
+| festive        | yes   | 0–2                    | 3               | all tones   | 14         | 14        | 24   | 8          |
+
+Hand ranges and spans, hand ordering, melody position and chord-tone membership are hard in every profile. The pedal leap limit is hard in `congregational`, disabled with the pedal in `manualiter`, and soft in `festive`. Festive also rewards extra right-hand chord tones; other profiles reward stepwise pedal motion and root position. These are ergonomic limits, not claims about a particular instrument or player.
 
 ## Later profiles
 

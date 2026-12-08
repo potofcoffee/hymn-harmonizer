@@ -1,5 +1,6 @@
 import {
   arrangeGuitar,
+  arrangeOrgan,
   createExactTime,
   createSpelledPitch,
   generateProgressions,
@@ -97,6 +98,25 @@ const satb = harmonizeSATB({
   ],
 });
 const firstSatbEvent = satb.candidates[0]?.events[0];
+const organ = arrangeOrgan({
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  chords: [
+    {
+      root: createSpelledPitch({ letter: 'C', accidental: 0, octave: 3 }),
+      quality: 'major',
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+});
+const firstOrganEvent = organ.candidates[0]?.events[0];
 
 if (
   pitch.letter !== 'C' ||
@@ -116,6 +136,18 @@ if (
     pitchHeight(firstSatbEvent.soprano) >= pitchHeight(firstSatbEvent.alto) &&
     pitchHeight(firstSatbEvent.alto) >= pitchHeight(firstSatbEvent.tenor) &&
     pitchHeight(firstSatbEvent.tenor) >= pitchHeight(firstSatbEvent.bass)
+  ) ||
+  organ.status !== 'success' ||
+  firstOrganEvent === undefined ||
+  firstOrganEvent.melody.letter !== 'C' ||
+  firstOrganEvent.rightHand.at(-1)?.letter !== 'C' ||
+  !(
+    Math.min(
+      ...firstOrganEvent.rightHand.map((pitch) => Number(pitchHeight(pitch))),
+    ) >=
+    Math.max(
+      ...firstOrganEvent.leftHand.map((pitch) => Number(pitchHeight(pitch))),
+    )
   )
 ) {
   throw new Error('ESM package import smoke test failed');

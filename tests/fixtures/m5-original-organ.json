@@ -1,0 +1,91 @@
+{
+  "provenance": {
+    "title": "Four-bar original phrase for organ realization",
+    "creator": "Original test material authored for Hymn Harmonizer",
+    "license": "CC0-1.0",
+    "modifications": "None",
+    "evaluation": "Automated invariant fixture; not musician-reviewed"
+  },
+  "input": {
+    "keyHint": {
+      "tonic": { "letter": "C", "accidental": 0, "octave": 4 },
+      "mode": "major"
+    },
+    "melody": [
+      {
+        "kind": "note",
+        "pitch": { "letter": "C", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 0, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "E", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 1, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "G", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 2, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "D", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 3, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "C", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 4, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "E", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 5, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "F", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 6, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "A", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 7, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      }
+    ],
+    "chords": [
+      {
+        "root": { "letter": "C", "accidental": 0, "octave": 3 },
+        "quality": "major",
+        "start": { "numerator": 0, "denominator": 1 },
+        "duration": { "numerator": 2, "denominator": 1 }
+      },
+      {
+        "root": { "letter": "G", "accidental": 0, "octave": 2 },
+        "quality": "major",
+        "start": { "numerator": 2, "denominator": 1 },
+        "duration": { "numerator": 2, "denominator": 1 }
+      },
+      {
+        "root": { "letter": "A", "accidental": 0, "octave": 3 },
+        "quality": "minor",
+        "start": { "numerator": 4, "denominator": 1 },
+        "duration": { "numerator": 2, "denominator": 1 }
+      },
+      {
+        "root": { "letter": "F", "accidental": 0, "octave": 3 },
+        "quality": "major",
+        "start": { "numerator": 6, "denominator": 1 },
+        "duration": { "numerator": 2, "denominator": 1 }
+      }
+    ]
+  }
+}

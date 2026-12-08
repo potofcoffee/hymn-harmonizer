@@ -16,6 +16,8 @@ The M3 fixture `tests/fixtures/m3-original-guitar.json` is an original CC0 four-
 
 The M4 fixture `tests/fixtures/m4-original-satb.json` is an original CC0 four-bar phrase with provenance metadata. Integration assertions check at least three ranked candidates, fixed soprano pitches, exact chord timing, chord-tone membership for all four voices, range and non-crossing constraints, absence of parallel perfect intervals, repeatability, JSON round trips, and a melody -> generated progression -> SATB arrangement path. It is an automated invariant fixture; no human musician review or golden-example evaluation has been performed.
 
+The M5 fixture `tests/fixtures/m5-original-organ.json` is an original CC0 four-bar phrase with provenance metadata. Integration assertions check at least three ranked layouts, fixed melody and exact chord timing, melody-on-top of the right hand, chord-tone membership, hand spans and ordering, manual/pedal ranges, chord-tone pedal notes, repeatability, JSON round trips, and a melody -> generated progression -> organ arrangement path. It verifies ergonomic invariants only; no organist has played or reviewed the settings.
+
 ## Required automated tests
 
 1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.
@@ -23,7 +25,7 @@ The M4 fixture `tests/fixtures/m4-original-satb.json` is an original CC0 four-ba
 3. **Harmony:** passing notes do not force spurious changes; cadence recognition; stable candidate ordering; pinned chords honored; M2 fixture alternatives retain melody and duration.
 4. **Guitar:** actual playable string/fret assignments; tuning, capo pitch identity, chord-shape difficulty, transitions and beginner simplification. M3 tests assert all sounded pitch classes belong to the requested chord, that every shape includes the root, that fret/span/finger/string hard bounds hold, that `(writtenRoot + capo) % 12 === soundingRoot`, and that impossible or fixed-capo cases return structured diagnostics.
 5. **SATB:** melody preservation, voice ranges/ordering, parallels, tendency-tone handling, chord completeness and diagnostics. M4 tests evaluate each rule in isolation, verify profile severity (hard/soft/disabled), assert that hard violations are pruned, check that decomposed score components sum to the total, and confirm that impossible ranges produce structured unsatisfiable diagnostics.
-6. **Organ:** pedal/manual limits, hand-span and melodic clarity.
+6. **Organ:** pedal/manual limits, hand-span and melodic clarity. M5 tests evaluate each organ rule in isolation, assert that manualiter emits no pedal, that pedals sound chord tones, that spans/order/ranges are enforced as hard constraints, and that impossible ranges produce structured unsatisfiable diagnostics.
 7. **Determinism:** same input and policy -> identical ordered results; seed recorded when relevant.
 8. **Exports:** JSON round-trip; independent structural validation for implemented music formats.
 9. **Performance:** bounded worst-case behavior, graceful cancellation/exhaustion, memory constraints.

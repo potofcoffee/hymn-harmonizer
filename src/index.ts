@@ -138,3 +138,38 @@ export type {
   SatbRuleSeverity,
   SatbVoice,
 } from './profiles/satb-profiles.js';
+export { arrangeOrgan } from './arrangement/organ.js';
+export type {
+  OrganCandidate,
+  OrganEvent,
+  OrganOptions,
+  OrganResult,
+  OrganScore,
+  OrganSearchStats,
+  OrganSuccess,
+  OrganUnsatisfiable,
+  OrganUnsatisfiableDiagnostic,
+  OrganViolation,
+} from './arrangement/organ.js';
+export { evaluateOrganRules } from './arrangement/organ-rules.js';
+export type {
+  OrganEvaluation,
+  OrganFindingCode,
+  OrganLayout,
+  OrganRuleContext,
+  OrganRuleFinding,
+  OrganVoice,
+} from './arrangement/organ-rules.js';
+export {
+  ORGAN_PROFILES,
+  ORGAN_WEIGHTS,
+  getOrganProfile,
+  parseOrganProfileName,
+} from './profiles/organ-profiles.js';
+export type {
+  OrganProfile,
+  OrganProfileName,
+  OrganRange,
+  OrganRuleName,
+  OrganRuleSeverity,
+} from './profiles/organ-profiles.js';

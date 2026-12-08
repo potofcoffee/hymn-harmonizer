@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: M4 SATB harmonization implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, physically validated standard-tuning guitar shapes with capo and notation policies, and bounded four-part SATB harmonization with profile-classified voice-leading rules. Organ arrangements remain future work.
+**Status: M5 organ arrangements implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, physically validated standard-tuning guitar shapes with capo and notation policies, bounded four-part SATB harmonization, and ergonomic organ layouts with manualiter and pedal profiles. Format adapters remain future work.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -233,6 +233,45 @@ if (result.status === 'success') {
 ```
 
 The soprano and chord timing are fixed inputs. Rules are classified as hard, soft or disabled by the `simple`, `traditional` and `strict` profiles; hard violations are pruned and an impossible input returns structured `unsatisfiable` diagnostics. Score weights, rule classification and limitations are specified in [ADR 0007](docs/adr/0007-satb-voice-leading.md). The M4 fixture verifies invariants and repeatability only; no human musician review has been performed.
+
+### Organ layouts
+
+```ts
+import {
+  arrangeOrgan,
+  createExactTime,
+  createSpelledPitch,
+} from '@potofcoffee/hymn-harmonizer';
+
+const result = arrangeOrgan({
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+      start: createExactTime(0, 1),
+      duration: createExactTime(2, 1),
+    },
+  ],
+  chords: [
+    {
+      root: createSpelledPitch({ letter: 'C', accidental: 0, octave: 3 }),
+      quality: 'major',
+      start: createExactTime(0, 1),
+      duration: createExactTime(2, 1),
+    },
+  ],
+  profile: 'congregational',
+});
+
+if (result.status === 'success') {
+  const event = result.candidates[0]?.events[0];
+  event?.rightHand; // melody stays highest here
+  event?.leftHand; // chord tones inside a checked hand span
+  event?.pedal; // chord tone or null for manualiter
+}
+```
+
+The `manualiter` profile never emits a pedal; `congregational` keeps the melody alone in the right hand, and `festive` allows richer manual voicings. Hand ranges and spans, melody position, chord-tone membership and pedal movement are hard ergonomic limits; impossible inputs return `unsatisfiable` diagnostics. Weights, profiles and limitations are specified in [ADR 0008](docs/adr/0008-organ-ergonomics.md). The M5 fixture verifies invariants only; no organist has played or reviewed it.
 
 ## Licensing
 
