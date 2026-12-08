@@ -35,7 +35,7 @@ export interface TimedChord {
 const MAX_CHORD_EVENTS = 4096;
 const ZERO = createExactTime(0, 1);
 
-function isChordQuality(value: unknown): value is ChordQuality {
+export function isChordQuality(value: unknown): value is ChordQuality {
   return (
     value === 'major' ||
     value === 'minor' ||

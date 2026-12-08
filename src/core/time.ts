@@ -69,6 +69,25 @@ export function addExactTime(left: ExactTime, right: ExactTime): ExactTime {
   return createExactTime(numerator, denominator);
 }
 
+/** Subtract exact values and reject results outside JavaScript's safe integer range. */
+export function subtractExactTime(
+  left: ExactTime,
+  right: ExactTime,
+): ExactTime {
+  const numerator =
+    BigInt(left.numerator) * BigInt(right.denominator) -
+    BigInt(right.numerator) * BigInt(left.denominator);
+  const denominator = BigInt(left.denominator) * BigInt(right.denominator);
+  const maximum = BigInt(Number.MAX_SAFE_INTEGER);
+  if (numerator > maximum || numerator < -maximum || denominator > maximum) {
+    throw new ValidationError(
+      'Exact time arithmetic exceeds safe integer range',
+      '$',
+    );
+  }
+  return createExactTime(Number(numerator), Number(denominator));
+}
+
 /** Compare two rational values without converting them to floating point. */
 export function compareExactTime(
   left: ExactTime,

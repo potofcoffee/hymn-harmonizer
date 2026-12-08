@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: M1 baseline implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, and a deterministic guitar chord-symbol realization baseline. Automatic chord generation, physical guitar voicings, SATB, and organ arrangements remain future work.
+**Status: M2 automatic tonal progression generation implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, and bounded ranked diatonic-triad progression search. Physical guitar voicings, SATB, and organ arrangements remain future work.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -37,7 +37,7 @@ Harmonic **analysis**, **chord choice**, **voice leading / fingering**, and **se
 
 ## Possible future API
 
-Illustrative only: **the package and functions are not implemented**.
+The broad `harmonize` orchestration API remains illustrative; the package does not implement that function.
 
 ```ts
 import { harmonize } from '@potofcoffee/hymn-harmonizer';
@@ -59,7 +59,7 @@ const result = harmonize({
 });
 ```
 
-This conceptual example does not settle package scope or exact-duration notation. Those decisions belong in documented ADRs before release.
+This conceptual example does not describe the implemented API's exact input shape. See the M2 example below.
 
 ## Documentation
 
@@ -114,7 +114,42 @@ result.guitarSymbols[0]?.symbol; // 'C'
 result.score.fitScore; // 100
 ```
 
-Pitch spelling is retained independently from pitch-class comparison. Exact time is represented as a reduced safe-integer numerator and positive denominator. M1 preserves the melody and all supplied chord symbols, classifies chord/passing/neighbor/other tones, and reports a deterministic note-count fit score plus diagnostics. The score is a coarse fit signal, not confidence or a claim of artistic quality. Chord symbols do not imply playable guitar fingering. See [the ADRs](docs/adr/) for data, score and error contracts.
+Pitch spelling is retained independently from pitch-class comparison. Exact time is represented as a reduced safe-integer numerator and positive denominator. Supplied-chord realization preserves supplied symbols and reports tone classifications, fit score, and diagnostics. Automatic progression generation analyzes major/minor evidence, accepts hard key hints and phrase endings, avoids default changes on recognized passing/neighbor tones, and returns bounded alternatives with decomposed scores. Its scoring is a documented heuristic, not confidence or a claim of artistic quality. Generated harmony is limited to diatonic triads (with a raised leading-tone dominant vocabulary in minor); it does not infer suspensions, richer harmonic grammar, or stylistic correctness. Chord symbols do not imply playable guitar fingering. See [the ADRs](docs/adr/) for data, score and error contracts.
+
+```ts
+import {
+  createExactTime,
+  createSpelledPitch,
+  generateProgressions,
+} from '@potofcoffee/hymn-harmonizer';
+
+const result = generateProgressions({
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'G', accidental: 0, octave: 4 }),
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+      start: createExactTime(1, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  keyHint: {
+    tonic: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+    mode: 'major',
+  },
+});
+
+if (result.status === 'success') {
+  result.candidates[0]?.score; // melody fit, key evidence, cadence and change penalty
+}
+```
+
+Search defaults and score weights are specified in [ADR 0005](docs/adr/0005-tonal-progression-search.md). No human musician review has been performed for M2 fixtures; they verify invariants and repeatability only.
 
 ## Licensing
 

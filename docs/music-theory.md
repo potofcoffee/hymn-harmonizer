@@ -10,6 +10,8 @@ Analyze accent, meter, phrase boundaries, cadence destinations, mode/key and har
 
 Start with major and minor, diatonic triads, simple predominant–dominant–tonic grammar and cadence-aware scoring. Expand to sevenths, secondary dominants, chromatic harmony and richer jazz/pop vocabularies only as profile requirements justify. Differentiate hard melody incompatibility from tolerable non-chord tones.
 
+M2 currently provides major/minor evidence ranking (not probabilistic certainty), a caller-supplied hard key hint, simple phrase-ending evidence, and bounded diatonic triad alternatives. Passing and neighbor onsets are excluded from the default harmonic change points. Phrase endings can receive tonic and V-to-I bonuses. Minor uses a raised leading tone to allow a major dominant and leading-tone diminished triad. Exact heuristic weights and limitations are in [ADR 0005](adr/0005-tonal-progression-search.md); the implementation does not yet model suspensions, meter/accent, inversions, or context-sensitive dissonance resolution.
+
 ## SATB
 
 For traditional four-part textures, evaluate S/A/T/B ranges, spacing, crossing/overlap, parallel and direct perfect fifths/octaves, singable leaps, tendency tones, dissonance preparation/resolution, doubling, chord completeness and cadence behavior. All are **contextual** and configurable as hard/soft/disabled by style. Preserve soprano melody unless transformation is explicit.

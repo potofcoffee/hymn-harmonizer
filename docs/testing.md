@@ -10,11 +10,13 @@ The M0 fixture `tests/fixtures/original-phrase.json` is hand-authored original m
 
 The M1 fixture `tests/fixtures/m1-original-fragment.json` is also original CC0 test material. Its integration assertions cover exact melody preservation, supplied chord symbol preservation, local passing-tone classification, fit scoring, diagnostics, and deterministic repeatability. These checks do not constitute human musical review or a claim of artistic quality.
 
+The M2 fixtures `tests/fixtures/m2-original-major.json` and `tests/fixtures/m2-original-minor.json` are original CC0 phrases with provenance metadata. Integration assertions check at least three alternatives per phrase, repeatability, preserved melody and total harmonic duration. These are automated invariant fixtures, not musician-reviewed golden harmonizations.
+
 ## Required automated tests
 
 1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.
 2. **Input:** malformed and overlapping events, impossible durations, invalid key/meter, contradictory fixed chords.
-3. **Harmony:** passing notes do not force spurious changes; cadence recognition; stable candidate ordering; pinned chords honored.
+3. **Harmony:** passing notes do not force spurious changes; cadence recognition; stable candidate ordering; pinned chords honored; M2 fixture alternatives retain melody and duration.
 4. **Guitar:** actual playable string/fret assignments; tuning, capo pitch identity, chord-shape difficulty, transitions and beginner simplification.
 5. **SATB:** melody preservation, voice ranges/ordering, parallels, tendency-tone handling, chord completeness and diagnostics.
 6. **Organ:** pedal/manual limits, hand-span and melodic clarity.

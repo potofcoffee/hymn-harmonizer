@@ -1,6 +1,6 @@
 # Harmonization algorithm strategy
 
-**Design specification only.**
+M2 implements the bounded search subset described here. The phases for instrument realization, profile-aware joint ranking, learned ranking, and adapters remain design specifications.
 
 ## Phase-separated search
 
@@ -11,6 +11,8 @@
 5. Perform bounded deterministic top-K search (consider beam search or dynamic programming for reduced states); retain diversity.
 6. Realize each progression with a target arranger and validate target-specific hard constraints.
 7. Rank joint harmony + arrangement results, exposing component scores, assumptions and rejected alternatives.
+
+The implemented search supports major/minor candidates, caller key hints, phrase endings, default passing/neighbor-aware harmonic points, optional explicit points and hard pinned triads. It uses a deterministic beam capped at 64 states, analyzes at most 256 melody events and searches at most 24 key hypotheses. Defaults and scoring are specified in [ADR 0005](adr/0005-tonal-progression-search.md). Exhaustion due to a conflicting key/pin restriction returns an unsatisfiable result; there is no cancellation or partial-timeout status because the current hard bounds make each call finite.
 
 ## Hard constraints versus scores
 

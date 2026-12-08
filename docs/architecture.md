@@ -1,6 +1,6 @@
 # Architecture and data model
 
-**M1 status:** the package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, structured validation, monophonic melody validation, supplied chord events, non-chord-tone classification, and guitar chord-symbol realization are implemented. Automatic harmony generation, physical guitar voicing, SATB, organ and adapters remain proposed.
+**M2 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, and bounded diatonic progression search are implemented. Physical guitar voicing, SATB, organ and adapters remain proposed.
 
 ## Separation of concerns
 
@@ -30,6 +30,8 @@ The current public primitives and their limits are recorded in [ADR 0001](adr/00
 M1 adds `validateMelody`, `validateChordSequence`, and `realizeGuitarSymbols` at the package root. The implementation is split across `src/core/melody.ts`, `src/harmony/chord.ts`, `src/analysis/non-chord-tone.ts`, and `src/arrangement/guitar-symbols.ts`. Supplied chords are fixed inputs. Tone classification is onset-based, uses local neighboring notes only, and reports rather than repairs unexplained non-chord notes. The note-count score and unsupported cases are specified in [ADR 0004](adr/0004-supplied-chord-realization.md).
 
 German B/H versus international B/B-flat is a notation option, not an internal pitch-system change.
+
+M2 keeps automatic harmony selection separate from supplied-chord realization. `analysis/key-analysis.ts` validates melody and phrase evidence and ranks spelled major/minor hypotheses; `harmony/progression-search.ts` builds triad vocabularies and performs deterministic bounded beam search. It returns explicit score components and structured unsatisfiable results. See [ADR 0005](adr/0005-tonal-progression-search.md) for limits, weights, defaults, and supported grammar.
 
 ## Provisional interfaces
 

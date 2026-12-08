@@ -37,10 +37,11 @@ function isNearStep(left: bigint, right: bigint): boolean {
   return distance === 1n || distance === 2n;
 }
 
-function classifyNonChord(
+/** Identify simple adjacent-note passing or neighbor motion independent of harmony. */
+export function classifyMelodyMotion(
   events: readonly MelodyEvent[],
   index: number,
-): 'passing-tone' | 'neighbor-tone' | 'other' {
+): 'passing-tone' | 'neighbor-tone' | undefined {
   const current = events[index];
   const previous = index > 0 ? events[index - 1] : undefined;
   const next = index + 1 < events.length ? events[index + 1] : undefined;
@@ -49,7 +50,7 @@ function classifyNonChord(
     previous?.kind !== 'note' ||
     next?.kind !== 'note'
   ) {
-    return 'other';
+    return undefined;
   }
 
   const previousHeight = pitchHeight(previous.pitch);
@@ -71,7 +72,7 @@ function classifyNonChord(
   ) {
     return 'neighbor-tone';
   }
-  return 'other';
+  return undefined;
 }
 
 /** Classify each sounding note at its onset; rests interrupt melodic patterns. */
@@ -109,7 +110,7 @@ export function classifyMelodyTones(
       chord.quality
     ].includes(interval)
       ? 'chord-tone'
-      : classifyNonChord(events, eventIndex);
+      : (classifyMelodyMotion(events, eventIndex) ?? 'other');
     result.push(
       Object.freeze({
         eventIndex,

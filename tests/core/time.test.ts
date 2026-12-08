@@ -5,6 +5,7 @@ import {
   createExactTime,
   exactTimeFromString,
   exactTimeToString,
+  subtractExactTime,
 } from '../../src/core/time.js';
 
 describe('exact time', () => {
@@ -33,6 +34,21 @@ describe('exact time', () => {
     ).toEqual({
       numerator: -7,
       denominator: 9,
+    });
+  });
+
+  it('subtracts exact values without floating point loss', () => {
+    expect(
+      subtractExactTime(createExactTime(1, 2), createExactTime(1, 3)),
+    ).toEqual({
+      numerator: 1,
+      denominator: 6,
+    });
+    expect(
+      subtractExactTime(createExactTime(1, 3), createExactTime(2, 3)),
+    ).toEqual({
+      numerator: -1,
+      denominator: 3,
     });
   });
 

@@ -24,6 +24,8 @@ Completed in the M1 implementation commit. The original fixture verifies preserv
 
 ## M2 — Automatic tonal chord generation
 
+**Complete.** Major/minor evidence analysis, hard key hints, phrase endings, passing/neighbor-aware default harmonic rhythm, bounded deterministic beam search, score explanations, and structured unsatisfiable diagnostics are implemented. Original major and minor fixtures verify repeatability and melody/duration preservation. The heuristics have not received human musician review.
+
 - Analyze major/minor with optional hints, phrase endings, harmonic rhythm.
 - Generate diatonic triad progressions with cadence and passing-tone awareness.
 - Implement bounded deterministic top-K search with scoring explanations and unsatisfiable errors.
@@ -63,7 +65,7 @@ Completed in the M1 implementation commit. The original fixture verifies preserv
 
 ## Starting instructions for Codex
 
-**Next task: implement M2 only.** Keep progression search separate from the M1 supplied-chord realization path. Inspect the docs, document ranking and constraint decisions, add tests before implementation, and do not bundle guitar fingering or later arrangement milestones into automatic progression generation.
+**Next task: implement M3 only.** Keep progression search separate from supplied-chord realization. Do not bundle SATB, organ, or adapters into guitar voicing work.
 
 ## Deliberate open decisions
 
