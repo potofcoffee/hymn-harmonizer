@@ -1,0 +1,33 @@
+# Test plan and acceptance criteria
+
+See [QUALITY.md](../QUALITY.md) for mandatory command gates and coverage thresholds.
+
+## Fixture approach
+
+Use small hand-authored original phrases or properly licensed/public-domain melodies with documented **specific source edition and arrangement rights**. Fixtures must record provenance, license, expected invariant assertions and expected musical trade-offs. Avoid committing proprietary hymn texts or copied published organ settings.
+
+## Required automated tests
+
+1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.
+2. **Input:** malformed and overlapping events, impossible durations, invalid key/meter, contradictory fixed chords.
+3. **Harmony:** passing notes do not force spurious changes; cadence recognition; stable candidate ordering; pinned chords honored.
+4. **Guitar:** actual playable string/fret assignments; tuning, capo pitch identity, chord-shape difficulty, transitions and beginner simplification.
+5. **SATB:** melody preservation, voice ranges/ordering, parallels, tendency-tone handling, chord completeness and diagnostics.
+6. **Organ:** pedal/manual limits, hand-span and melodic clarity.
+7. **Determinism:** same input and policy -> identical ordered results; seed recorded when relevant.
+8. **Exports:** JSON round-trip; independent structural validation for implemented music formats.
+9. **Performance:** bounded worst-case behavior, graceful cancellation/exhaustion, memory constraints.
+10. **Portability:** ESM imports and browser bundle smoke test.
+
+## Golden musical review
+
+For each profile, maintain a small curated set of acceptable solutions, intentionally bad counterexamples and plain-English evaluation notes by a musician. Use relative/rule-based assertions where several musical answers are plausible; avoid snapshotting one arrangement as if it were the sole correct solution.
+
+## Milestone exit requirements
+
+- Every shipped public capability has automatic positive and negative tests.
+- All mandatory QUALITY.md scripts pass with coverage gates met.
+- At least one real end-to-end fixture demonstrates the milestone's capability.
+- Diagnostic output explains invalid/unsatisfiable cases.
+- README/API examples are executable or clearly marked illustrative.
+- Human assessment is recorded for new musical styles, without claiming objective perfection.
