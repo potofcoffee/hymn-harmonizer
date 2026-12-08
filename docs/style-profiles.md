@@ -4,15 +4,15 @@ Profiles should be typed, versioned and serializable where possible. Each profil
 
 ## Initial candidate profiles
 
-| Target | Profile | Priorities |
-| --- | --- | --- |
-| Guitar | simple | Familiar open-position shapes, limited changes, manageable transitions, optional capo |
-| Guitar | standard | More inversions and sevenths when musically useful, playable shapes |
-| Guitar | advanced | Extended chords, richer harmonic rhythm, more complex shapes |
-| SATB | traditional | Singable four-part homophony, careful voice leading |
-| Organ | congregational | Clear melody, mostly steady chordal rhythm, easy manual/pedal realization |
-| Organ | manualiter | No pedal, bounded hand span and playable keyboard voicings |
-| Organ | festive | Richer cadential/color options while preserving congregational support |
+| Target | Profile        | Priorities                                                                            |
+| ------ | -------------- | ------------------------------------------------------------------------------------- |
+| Guitar | simple         | Familiar open-position shapes, limited changes, manageable transitions, optional capo |
+| Guitar | standard       | More inversions and sevenths when musically useful, playable shapes                   |
+| Guitar | advanced       | Extended chords, richer harmonic rhythm, more complex shapes                          |
+| SATB   | traditional    | Singable four-part homophony, careful voice leading                                   |
+| Organ  | congregational | Clear melody, mostly steady chordal rhythm, easy manual/pedal realization             |
+| Organ  | manualiter     | No pedal, bounded hand span and playable keyboard voicings                            |
+| Organ  | festive        | Richer cadential/color options while preserving congregational support                |
 
 ## Later profiles
 

@@ -1,0 +1,32 @@
+{
+  "id": "original-scale-fragment-01",
+  "title": "Original scale fragment",
+  "provenance": {
+    "author": "Hymn Harmonizer contributors",
+    "status": "Original test material",
+    "license": "CC0-1.0",
+    "notes": "Hand-authored solely for software invariant testing; not derived from a published hymn, arrangement, recording, or edition."
+  },
+  "events": [
+    {
+      "pitch": { "letter": "C", "accidental": 0, "octave": 4 },
+      "start": "0",
+      "duration": "1/4"
+    },
+    {
+      "pitch": { "letter": "D", "accidental": 0, "octave": 4 },
+      "start": "1/4",
+      "duration": "1/4"
+    },
+    {
+      "pitch": { "letter": "E", "accidental": 0, "octave": 4 },
+      "start": "1/2",
+      "duration": "1/4"
+    },
+    {
+      "pitch": { "letter": "F", "accidental": 0, "octave": 4 },
+      "start": "3/4",
+      "duration": "1/4"
+    }
+  ]
+}

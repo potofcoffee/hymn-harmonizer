@@ -1,0 +1,44 @@
+{
+  "name": "@potofcoffee/hymn-harmonizer",
+  "version": "0.1.0",
+  "description": "Deterministic, explainable music theory primitives and hymn harmonization tools.",
+  "license": "LGPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "build": "node scripts/clean-build.mjs && tsc -p tsconfig.build.json && node scripts/smoke-import.mjs && node scripts/smoke-browser-build.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.10.1",
+    "@vitest/coverage-v8": "^4.0.15",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "vitest": "^4.0.15"
+  }
+}

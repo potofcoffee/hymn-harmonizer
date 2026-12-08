@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: design phase.** The capabilities below describe the proposed library, not working features.
+**Status: foundation implemented.** M0 provides validated spelled pitches, exact rational time, structured input errors, and a strict ESM TypeScript package. Harmonization, chord generation, and instrument arrangements remain future work.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -40,21 +40,21 @@ Harmonic **analysis**, **chord choice**, **voice leading / fingering**, and **se
 Illustrative only: **the package and functions are not implemented**.
 
 ```ts
-import { harmonize } from "@potofcoffee/hymn-harmonizer";
+import { harmonize } from '@potofcoffee/hymn-harmonizer';
 
 const result = harmonize({
   melody: {
-    key: { tonic: "C", mode: "major" },
+    key: { tonic: 'C', mode: 'major' },
     meter: { numerator: 4, denominator: 4 },
     events: [
-      { pitch: "E4", start: "0", duration: "1" },
-      { pitch: "G4", start: "1", duration: "1" },
-      { pitch: "A4", start: "2", duration: "1" },
-      { pitch: "G4", start: "3", duration: "1" },
+      { pitch: 'E4', start: '0', duration: '1' },
+      { pitch: 'G4', start: '1', duration: '1' },
+      { pitch: 'A4', start: '2', duration: '1' },
+      { pitch: 'G4', start: '3', duration: '1' },
     ],
   },
-  target: "guitar",
-  profile: "simple",
+  target: 'guitar',
+  profile: 'simple',
   options: { maxCandidates: 3, seed: 1 },
 });
 ```
@@ -75,7 +75,24 @@ This conceptual example does not settle package scope or exact-duration notation
 
 ## Development
 
-The repository is documentation-only at initialization. Codex should establish a strict TypeScript/ESM toolchain, test runner, formatting, linting, coverage and CI in milestone 0. Once implemented, the expected commands are `npm ci`, `npm run check`, `npm test`, and `npm run build`. Do not claim these work before tooling exists.
+Requires Node.js 20 or newer. Run `npm ci`, then `npm run check` for formatting, lint, typecheck, tests, coverage and build. `npm run build` also imports the emitted ESM package as a smoke test.
+
+### Current public API
+
+```ts
+import {
+  createExactTime,
+  createSpelledPitch,
+  pitchToString,
+} from '@potofcoffee/hymn-harmonizer';
+
+const pitch = createSpelledPitch({ letter: 'C', accidental: 1, octave: 4 });
+const duration = createExactTime(3, 8);
+pitchToString(pitch); // 'C#4'
+duration; // { numerator: 3, denominator: 8 }
+```
+
+Pitch spelling is retained independently from pitch-class comparison. Exact time is represented as a reduced safe-integer numerator and positive denominator, with explicit string serialization helpers. See [the ADRs](docs/adr/) for the chosen limits and error contract.
 
 ## Licensing
 

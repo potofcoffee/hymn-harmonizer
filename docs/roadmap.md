@@ -2,7 +2,7 @@
 
 The repo begins as a **documentation-only specification**. Treat each milestone as separately reviewable and shippable. Do not implement future stages in a single giant agent task.
 
-## M0 — Foundation
+## M0 — Foundation — complete
 
 - Create TypeScript strict-mode ESM package (library-ready exports and .d.ts).
 - Establish lockfile, Prettier, ESLint, Vitest or equivalent, coverage and GitHub Actions on PR/main.
@@ -10,6 +10,8 @@ The repo begins as a **documentation-only specification**. Treat each milestone 
 - Create rights-cleared original test fixtures, provenance metadata, ADRs for timing/pitch and initial public contract.
 - Verify npm ci, format:check, lint (0 warnings), typecheck, test, test:coverage, build and check.
 - Exit: CI green, exact timing/pitch tests and ESM import smoke test; no falsely advertised harmonization behavior.
+
+Completed in the M0 foundation commit. The browser bundle smoke test and exact-time serialization test are also part of `npm run check`.
 
 ## M1 — Supplied-chord realization baseline
 

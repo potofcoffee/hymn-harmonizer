@@ -21,7 +21,7 @@ Do **not** implement the entire roadmap in one change. The repository currently 
 - Validate external inputs. Bound expensive search and provide actionable errors on conflicting rules.
 - Preserve exact musical durations and correct enharmonic spelling; do not conflate pitch class with notated pitch.
 - Keep analysis, harmony, arrangement, profiles and adapters independent. No DOM, framework or engraving dependency in core.
-- Treat *hard constraints* and *soft scores* as distinct concepts.
+- Treat _hard constraints_ and _soft scores_ as distinct concepts.
 - Instrument profiles must validate actual physical/playability constraints.
 - Respect third-party copyright and dataset licenses, including arrangements and editions.
 - Tests must cover invariants, impossible conditions, edge cases and serialization round trips where relevant.

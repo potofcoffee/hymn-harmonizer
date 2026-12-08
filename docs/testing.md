@@ -6,6 +6,8 @@ See [QUALITY.md](../QUALITY.md) for mandatory command gates and coverage thresho
 
 Use small hand-authored original phrases or properly licensed/public-domain melodies with documented **specific source edition and arrangement rights**. Fixtures must record provenance, license, expected invariant assertions and expected musical trade-offs. Avoid committing proprietary hymn texts or copied published organ settings.
 
+The M0 fixture `tests/fixtures/original-phrase.json` is hand-authored original material with CC0 provenance metadata. M0 evaluates data invariants only; it does not claim musical quality or harmonization correctness.
+
 ## Required automated tests
 
 1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.

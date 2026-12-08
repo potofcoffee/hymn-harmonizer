@@ -20,15 +20,15 @@ A change is done only when the behavior is specified, edge and negative cases ar
 
 Codex must create and keep working equivalent scripts:
 
-| Command | Gate |
-| --- | --- |
-| `npm run format:check` | All supported code/docs formatted |
-| `npm run lint` | Zero errors and warnings |
-| `npm run typecheck` | Strict compilation passes |
-| `npm run test` | Unit and integration suites pass |
-| `npm run test:coverage` | Coverage thresholds enforced |
-| `npm run build` | ESM library and types build |
-| `npm run check` | All mandatory checks in one command |
+| Command                 | Gate                                |
+| ----------------------- | ----------------------------------- |
+| `npm run format:check`  | All supported code/docs formatted   |
+| `npm run lint`          | Zero errors and warnings            |
+| `npm run typecheck`     | Strict compilation passes           |
+| `npm run test`          | Unit and integration suites pass    |
+| `npm run test:coverage` | Coverage thresholds enforced        |
+| `npm run build`         | ESM library and types build         |
+| `npm run check`         | All mandatory checks in one command |
 
 CI must use a lockfile, `npm ci` and run on PRs and main pushes. Add runtime import and browser-bundle smoke tests when distribution exists. Never bypass a failing gate.
 

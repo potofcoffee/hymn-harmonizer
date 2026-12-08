@@ -1,6 +1,6 @@
 # Architecture and data model
 
-**Proposed design; not yet implemented.**
+**M0 status:** the package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, and structured validation errors are implemented. The pipeline and module responsibilities below remain proposed until their roadmap milestones are delivered.
 
 ## Separation of concerns
 
@@ -24,6 +24,8 @@ Harmony and arrangement must remain separate, but instrument profiles can influe
 - **Guitar shape:** tuning, fret/string assignments, finger requirements, capo and sounding pitches.
 - **SATB/organ arrangement:** independent voices; for organ, manual/pedal assignment and ergonomic limits.
 - **Result:** bounded, ranked candidates with decomposed scores, rejected-constraint diagnostics and reproducibility/profile metadata.
+
+The current public primitives and their limits are recorded in [ADR 0001](adr/0001-exact-time.md), [ADR 0002](adr/0002-spelled-pitch.md), and [ADR 0003](adr/0003-public-contract.md).
 
 German B/H versus international B/B-flat is a notation option, not an internal pitch-system change.
 
