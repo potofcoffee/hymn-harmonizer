@@ -1,0 +1,74 @@
+# Roadmap and Codex handoff
+
+The repo begins as a **documentation-only specification**. Treat each milestone as separately reviewable and shippable. Do not implement future stages in a single giant agent task.
+
+## M0 — Foundation
+
+- Create TypeScript strict-mode ESM package (library-ready exports and .d.ts).
+- Establish lockfile, Prettier, ESLint, Vitest or equivalent, coverage and GitHub Actions on PR/main.
+- Implement minimal readonly spelled-pitch and exact-time primitives, robust schema validation and structured error types.
+- Create rights-cleared original test fixtures, provenance metadata, ADRs for timing/pitch and initial public contract.
+- Verify npm ci, format:check, lint (0 warnings), typecheck, test, test:coverage, build and check.
+- Exit: CI green, exact timing/pitch tests and ESM import smoke test; no falsely advertised harmonization behavior.
+
+## M1 — Supplied-chord realization baseline
+
+- Accept a monophonic melody and explicit chord sequence with stable timing.
+- Validate chord compatibility and pinned constraints, classify basic non-chord tones.
+- Implement a simple guitar chord-symbol arrangement and deterministic scoring.
+- Exit: end-to-end tested original melody with user-supplied chords, diagnostics, repeatability.
+
+## M2 — Automatic tonal chord generation
+
+- Analyze major/minor with optional hints, phrase endings, harmonic rhythm.
+- Generate diatonic triad progressions with cadence and passing-tone awareness.
+- Implement bounded deterministic top-K search with scoring explanations and unsatisfiable errors.
+- Exit: several distinct fixture phrases yield legal, musically credible alternatives with preserved melody.
+
+## M3 — Guitar arrangements
+
+- String/fret voicing library and validation for standard tuning.
+- Beginner/standard/advanced levels; configurable chord simplification and harmonic rhythm.
+- Capo selection and sequence-level shape/transition optimization; German and international chord labels.
+- Exit: chord symbols have physically playable shapes, and all capo suggestions preserve sounding harmony.
+
+## M4 — SATB
+
+- Independent alto, tenor, bass generation with fixed soprano melody.
+- Style-dependent hard/soft rules for range, crossing, parallel intervals, doubling, cadence and melodic motion.
+- Search/score with explainable rule violations and multiple candidates.
+- Exit: human-reviewed golden SATB examples, no configured hard violations.
+
+## M5 — Organ
+
+- Manualiter and manual/pedal arrangements; test ergonomic spans and pedal movement.
+- Congregational settings prioritize clear melody and supportive harmony.
+- Exit: playable fixture settings documented, including specific known limitations.
+
+## M6 — Portability and adapters
+
+- Add MusicXML, ChordPro, ABC and MIDI incrementally, each with robust parsing/export tests.
+- Optimize browser bundles and budgets; document public API and semver migration expectations.
+- Exit: target round-trips and independent format validation where practical.
+
+## M7+ — Expanded musical languages
+
+- Modal and historical melodies, richer tonal grammar, modern pop/worship profiles, advanced arrangement profiles.
+- Optional learned ranking may be researched but must never become a required cloud dependency.
+- Exit: profile-specific reviewed fixtures and documented compatibility.
+
+## Starting instructions for Codex
+
+**First task: implement M0 only.** Inspect the docs, establish tooling, choose and document timing/pitch models in ADRs, implement the smallest primitives and tests, configure CI, run checks, and commit a reviewable change. Do not start automatic harmony generation until the foundation and invariants are verified.
+
+## Deliberate open decisions
+
+- Exact-time representation and duration serialization.
+- Musical pitch spelling/temperament scope (12-TET initially recommended).
+- npm package scope and exports, release mechanism, minimum Node versions.
+- Key/mode inference confidence and manual override semantics.
+- Chord representation, inversions, enharmonics and Roman numerals.
+- Search implementation and initial profile weights.
+- Copyright-cleared evaluation corpus and human-review procedure.
+
+Decide these in ADRs with alternatives, consequences and tested migration plan; avoid silently hardcoding long-term public behavior.
