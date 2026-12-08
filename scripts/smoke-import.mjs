@@ -3,7 +3,9 @@ import {
   createExactTime,
   createSpelledPitch,
   generateProgressions,
+  harmonizeSATB,
   pitchClass,
+  pitchHeight,
   realizeGuitarSymbols,
   shapeSoundingPitchClasses,
 } from '../dist/index.js';
@@ -76,6 +78,26 @@ const soundsRequestedChord =
     arrangement.candidates[0].capo,
   ).includes(pitchClass(firstEvent.sounding.root));
 
+const satb = harmonizeSATB({
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'E', accidental: 0, octave: 4 }),
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  chords: [
+    {
+      root: createSpelledPitch({ letter: 'C', accidental: 0, octave: 3 }),
+      quality: 'major',
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+});
+const firstSatbEvent = satb.candidates[0]?.events[0];
+
 if (
   pitch.letter !== 'C' ||
   duration.numerator !== 3 ||
@@ -86,7 +108,15 @@ if (
   progression.candidates.length === 0 ||
   arrangement.status !== 'success' ||
   !soundsRequestedChord ||
-  firstEvent.shape.frets.length !== 6
+  firstEvent.shape.frets.length !== 6 ||
+  satb.status !== 'success' ||
+  firstSatbEvent === undefined ||
+  firstSatbEvent.soprano.letter !== 'E' ||
+  !(
+    pitchHeight(firstSatbEvent.soprano) >= pitchHeight(firstSatbEvent.alto) &&
+    pitchHeight(firstSatbEvent.alto) >= pitchHeight(firstSatbEvent.tenor) &&
+    pitchHeight(firstSatbEvent.tenor) >= pitchHeight(firstSatbEvent.bass)
+  )
 ) {
   throw new Error('ESM package import smoke test failed');
 }

@@ -14,7 +14,8 @@ export interface SpelledPitch {
   readonly octave: number;
 }
 
-const NATURAL_SEMITONES: Readonly<Record<PitchLetter, number>> = {
+/** Natural semitone offsets by letter, shared by key spelling and chord spelling. */
+export const NATURAL_SEMITONES: Readonly<Record<PitchLetter, number>> = {
   C: 0,
   D: 2,
   E: 4,

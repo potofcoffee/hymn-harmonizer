@@ -3,8 +3,10 @@ export type { CoreErrorCode } from './core/errors.js';
 export { validateMelody } from './core/melody.js';
 export type { MelodyEvent, MelodyNote, MelodyRest } from './core/melody.js';
 export {
+  NATURAL_SEMITONES,
   createSpelledPitch,
   pitchClass,
+  pitchHeight,
   pitchToString,
   samePitchClass,
 } from './core/pitch.js';
@@ -21,6 +23,11 @@ export type { ExactTime } from './core/time.js';
 export { validateRecord } from './core/validation.js';
 export { CHORD_INTERVALS, validateChordSequence } from './harmony/chord.js';
 export type { ChordQuality, TimedChord } from './harmony/chord.js';
+export {
+  CHORD_TONE_DIATONIC_STEPS,
+  chordTonePitchClasses,
+  spellChordTone,
+} from './harmony/chord-spelling.js';
 export { analyzeKeyCandidates } from './analysis/key-analysis.js';
 export type {
   KeyAnalysisCandidate,
@@ -96,3 +103,38 @@ export type {
   GuitarUnsatisfiableCode,
   GuitarUnsatisfiableDiagnostic,
 } from './arrangement/guitar-arranger.js';
+export { harmonizeSATB } from './arrangement/satb.js';
+export type {
+  SatbCandidate,
+  SatbEvent,
+  SatbOptions,
+  SatbResult,
+  SatbScore,
+  SatbSearchStats,
+  SatbSuccess,
+  SatbUnsatisfiable,
+  SatbUnsatisfiableDiagnostic,
+  SatbViolation,
+} from './arrangement/satb.js';
+export { SATB_VOICES, evaluateSatbRules } from './arrangement/satb-rules.js';
+export type {
+  SatbEvaluation,
+  SatbFindingCode,
+  SatbRuleContext,
+  SatbRuleFinding,
+  SatbVoicing,
+} from './arrangement/satb-rules.js';
+export {
+  SATB_PROFILES,
+  SATB_WEIGHTS,
+  getSatbProfile,
+  parseSatbProfileName,
+} from './profiles/satb-profiles.js';
+export type {
+  SatbProfile,
+  SatbProfileName,
+  SatbRange,
+  SatbRuleName,
+  SatbRuleSeverity,
+  SatbVoice,
+} from './profiles/satb-profiles.js';

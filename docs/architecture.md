@@ -1,6 +1,6 @@
 # Architecture and data model
 
-**M3 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, bounded diatonic progression search, and physically validated standard-tuning guitar voicings with capo and notation policies are implemented. SATB, organ and adapters remain proposed.
+**M4 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, bounded diatonic progression search, physically validated standard-tuning guitar voicings with capo and notation policies, and bounded four-part SATB harmonization are implemented. Organ and adapters remain proposed.
 
 ## Separation of concerns
 
@@ -35,12 +35,14 @@ M2 keeps automatic harmony selection separate from supplied-chord realization. `
 
 M3 keeps instrument realization separate from harmony choice. `arrangement/guitar-shapes.ts` enumerates and validates capo-relative fret patterns from `STANDARD_TUNING`, exposing cost and transition helpers; `arrangement/guitar-labels.ts` implements international and German output spelling; `profiles/guitar-profiles.ts` holds immutable hard limits and search budgets; `arrangement/guitar-arranger.ts` runs bounded capo/shape beam search over fixed timed chords. The arranger never retimes or rewrites harmony; it merges only contiguous identical chords. See [ADR 0006](adr/0006-guitar-voicing-and-capo.md) for playability rules, capo semantics, weights and diagnostics.
 
+M4 keeps voice leading separate from both harmony choice and guitar fingering. `harmony/chord-spelling.ts` spells chord tones with correct diatonic letters and accidentals; `profiles/satb-profiles.ts` classifies each voice-leading rule as hard, soft or disabled and holds immutable ranges and budgets; `arrangement/satb-rules.ts` evaluates one four-voice slice purely; `arrangement/satb.ts` validates fixed soprano/chord input and runs the bounded beam search. Chord tone sets remain centralized in `harmony/chord.ts`. See [ADR 0007](adr/0007-satb-voice-leading.md) for rule classification, weights, bounds and diagnostics.
+
 ## Provisional interfaces
 
 - `analyzeMelody(melody, options)`
 - `generateProgressions(melody, constraints, options)`
 - `arrangeGuitar(melody, progression, profile)` — implemented in M3 as `arrangeGuitar(input)` with a validated melody, fixed timed chords, profile, notation and optional capo/constraints.
-- `harmonizeSATB(melody, progression, profile)`
+- `harmonizeSATB(melody, progression, profile)` — implemented in M4 as `harmonizeSATB(input)` with a validated fixed soprano, timed chords, profile, key hint and explicit bounds.
 - `arrangeOrgan(melody, progression, profile)`
 - `harmonize({ melody, target, profile, options })`
 

@@ -10,11 +10,20 @@ Profiles should be typed, versioned and serializable where possible. Each profil
 | standard | 12      | 4       | 12      | 24                    | 8            | 16   | 5          |
 | advanced | 12      | 6       | 12      | 24                    | 10           | 24   | 8          |
 
-All profiles require at least three played strings and at most four distinct fretted frets. They share the cost weights in `GUITAR_WEIGHTS`; differences are hard physical limits and search budgets, never silent rule relaxations. Callers may override shape constraints and option bounds explicitly; bad bounds are rejected. Profiles do not rewrite supplied harmonic rhythm. SATB and organ profiles below remain proposed.
+All profiles require at least three played strings and at most four distinct fretted frets. They share the cost weights in `GUITAR_WEIGHTS`; differences are hard physical limits and search budgets, never silent rule relaxations. Callers may override shape constraints and option bounds explicitly; bad bounds are rejected. Profiles do not rewrite supplied harmonic rhythm.
+
+## SATB profiles (implemented in M4)
+
+| Profile     | Beam | Candidates | Overlap | Spacing | Parallels | Direct perfects | Doubled leading tone | Incomplete chord |
+| ----------- | ---- | ---------- | ------- | ------- | --------- | --------------- | -------------------- | ---------------- |
+| simple      | 12   | 3          | soft    | off     | soft      | off             | soft                 | soft             |
+| traditional | 16   | 5          | soft    | soft    | hard      | soft            | hard                 | soft             |
+| strict      | 24   | 8          | hard    | hard    | hard      | hard            | hard                 | hard             |
+
+Range and crossing are hard in all three profiles; large leaps are soft and leading-tone resolution is soft in `traditional`/`strict`, disabled in `simple`. These are rule policies, not claims of historical authenticity. An explicit `keyHint` is recommended when the progression does not begin on the tonic. Organ profiles below remain proposed.
 
 | Target | Profile        | Priorities                                                                |
 | ------ | -------------- | ------------------------------------------------------------------------- |
-| SATB   | traditional    | Singable four-part homophony, careful voice leading                       |
 | Organ  | congregational | Clear melody, mostly steady chordal rhythm, easy manual/pedal realization |
 | Organ  | manualiter     | No pedal, bounded hand span and playable keyboard voicings                |
 | Organ  | festive        | Richer cadential/color options while preserving congregational support    |

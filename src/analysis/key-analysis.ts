@@ -1,7 +1,11 @@
 import { ValidationError } from '../core/errors.js';
 import { validateMelody } from '../core/melody.js';
 import type { MelodyEvent, MelodyNote } from '../core/melody.js';
-import { createSpelledPitch, pitchClass } from '../core/pitch.js';
+import {
+  NATURAL_SEMITONES,
+  createSpelledPitch,
+  pitchClass,
+} from '../core/pitch.js';
 import type { PitchLetter, SpelledPitch } from '../core/pitch.js';
 import {
   addExactTime,
@@ -66,16 +70,6 @@ const CANONICAL_TONICS: readonly {
   { letter: 'B', accidental: -1 },
   { letter: 'B', accidental: 0 },
 ];
-const NATURAL_PITCH_CLASSES: Readonly<Record<PitchLetter, number>> = {
-  C: 0,
-  D: 2,
-  E: 4,
-  F: 5,
-  G: 7,
-  A: 9,
-  B: 11,
-};
-
 function exactTimeEqual(left: ExactTime, right: ExactTime): boolean {
   return compareExactTime(left, right) === 0;
 }
@@ -185,8 +179,7 @@ function createScale(
       const targetClass = (tonicClass + interval) % 12;
       const accidental = [-2, -1, 0, 1, 2].find(
         (alteration) =>
-          (NATURAL_PITCH_CLASSES[letter] + alteration + 12) % 12 ===
-          targetClass,
+          (NATURAL_SEMITONES[letter] + alteration + 12) % 12 === targetClass,
       );
       if (accidental === undefined) {
         throw new ValidationError(

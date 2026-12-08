@@ -40,12 +40,14 @@ Completed in the M1 implementation commit. The original fixture verifies preserv
 
 Completed in the M3 implementation commit. `generateGuitarShapes`, `arrangeGuitar`, immutable guitar profiles, `STANDARD_TUNING`, `GUITAR_WEIGHTS`, and both label policies are exported from the package root. The original fixture verifies playable shapes, capo sounding identity, exact timing, repeatability and serialized results. Playability is validated by fret/span/finger/string rules and tone membership, not by human musician review. See [ADR 0006](adr/0006-guitar-voicing-and-capo.md).
 
-## M4 — SATB
+## M4 — SATB — complete
 
 - Independent alto, tenor, bass generation with fixed soprano melody.
 - Style-dependent hard/soft rules for range, crossing, parallel intervals, doubling, cadence and melodic motion.
 - Search/score with explainable rule violations and multiple candidates.
 - Exit: human-reviewed golden SATB examples, no configured hard violations.
+
+Completed in the M4 implementation commit. `harmonizeSATB`, `spellChordTone`, immutable SATB profiles, `SATB_WEIGHTS` and the rule evaluator are exported from the package root. All ranked candidates satisfy configured hard rules; the original CC0 fixture verifies fixed soprano, exact timing, chord tones, ranges, ordering and absence of parallel perfects. **The human-reviewed golden-example exit criterion is not met**: no musician has reviewed the fixture, so automated invariant checks stand in for it and human review remains outstanding. See [ADR 0007](adr/0007-satb-voice-leading.md).
 
 ## M5 — Organ
 
@@ -67,7 +69,7 @@ Completed in the M3 implementation commit. `generateGuitarShapes`, `arrangeGuita
 
 ## Starting instructions for Codex
 
-**Next task: implement M4 only.** Keep SATB separate from guitar voicing and progression search. Do not bundle organ or adapters into SATB work.
+**Next task: implement M5 only.** Keep organ separate from SATB, guitar voicing and adapters. Do not bundle adapters into organ work.
 
 ## Deliberate open decisions
 

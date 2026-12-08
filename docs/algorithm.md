@@ -1,6 +1,6 @@
 # Harmonization algorithm strategy
 
-M2 implements the bounded search subset described here, and M3 adds the guitar instrument-realization phase. Profile-aware joint ranking beyond guitar, learned ranking, and adapters remain design specifications.
+M2 implements the bounded search subset described here, M3 adds the guitar instrument-realization phase, and M4 adds the SATB voice-leading phase. Joint ranking across targets beyond a single instrument, learned ranking, and adapters remain design specifications.
 
 ## Phase-separated search
 
@@ -15,6 +15,8 @@ M2 implements the bounded search subset described here, and M3 adds the guitar i
 The implemented search supports major/minor candidates, caller key hints, phrase endings, default passing/neighbor-aware harmonic points, optional explicit points and hard pinned triads. It uses a deterministic beam capped at 64 states, analyzes at most 256 melody events and searches at most 24 key hypotheses. Defaults and scoring are specified in [ADR 0005](adr/0005-tonal-progression-search.md). Exhaustion due to a conflicting key/pin restriction returns an unsatisfiable result; there is no cancellation or partial-timeout status because the current hard bounds make each call finite.
 
 Guitar realization enumerates at most 100000 fret patterns per voicing query, keeps the 256 cheapest shapes, and examines at most 16 shapes per chord in a beam of at most 32 states across at most 13 capo positions. Shape generation and capo/shape search are deterministic and cache voicing queries by written root pitch class and quality. The score is the sum of shape cost (average fret, span, distinct fretted frets, repeated-fret proxy, muted strings), transition cost (per-string fret movement plus a position-shift penalty), and a per-fret capo penalty. Hard playability limits come from the selected profile or explicit validated constraints; impossible chords produce structured diagnostics rather than relaxed shapes. Weights, limits and tie-breaks are specified in [ADR 0006](adr/0006-guitar-voicing-and-capo.md).
+
+SATB generation enumerates chord tones within each voice's range (at most 16 pitches per voice), evaluates at most 8192 combinations per slice in a beam of at most 32 states over at most 64 chord onsets. Each slice is checked by a pure rule evaluator; hard-classified rules prune states while soft-classified rules contribute weighted components and inspectable findings. Candidate ranking uses total score, fewer findings and insertion order, then deduplicates spelled pitch signatures. The soprano and chord timings are fixed; the result is a set of bounded alternatives, not a proof of stylistic correctness. Rule classification, weights and limits are specified in [ADR 0007](adr/0007-satb-voice-leading.md).
 
 ## Hard constraints versus scores
 

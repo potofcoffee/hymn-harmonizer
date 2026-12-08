@@ -16,6 +16,8 @@ M2 currently provides major/minor evidence ranking (not probabilistic certainty)
 
 For traditional four-part textures, evaluate S/A/T/B ranges, spacing, crossing/overlap, parallel and direct perfect fifths/octaves, singable leaps, tendency tones, dissonance preparation/resolution, doubling, chord completeness and cadence behavior. All are **contextual** and configurable as hard/soft/disabled by style. Preserve soprano melody unless transformation is explicit.
 
+M4 implements range, crossing, overlap, spacing, parallel/direct perfect intervals, doubled leading tones, chord completeness, large leaps and leading-tone resolution with `simple`, `traditional` and `strict` classifications; root doubling, soprano chord membership, bass root position and cadence are separate soft weights. Vertical slices occur at chord onsets and require a sounding soprano note there; notes between onsets are not re-harmonized. Hard violations are pruned with structured diagnostics, while soft violations are returned with voice pair and slice. The key center comes from an explicit hint or the first chord root, and the leading tone is one semitone below it. M4 does not model meter/accent, suspensions, prepared dissonance, inversions or style-specific melodic grammars; the leading-tone rule is a simple approximation, not a cadence analysis. See [ADR 0007](adr/0007-satb-voice-leading.md).
+
 ## Organ
 
 Evaluate manualiter/pedaliter modes, keyboard and pedal ranges, hand spans, clarity of melody, voice placement, pedal movement and sensible phrasing. Do not assume a playable SATB vocal score is automatically ergonomic on an organ.

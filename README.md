@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: M3 guitar arrangements implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, and physically validated standard-tuning guitar shapes with capo and notation policies. SATB and organ arrangements remain future work.
+**Status: M4 SATB harmonization implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, physically validated standard-tuning guitar shapes with capo and notation policies, and bounded four-part SATB harmonization with profile-classified voice-leading rules. Organ arrangements remain future work.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -190,6 +190,49 @@ if (result.status === 'success') {
 ```
 
 The arranger never changes sounding harmony: `(writtenRoot pitch class + capo) % 12 === soundingRoot pitch class` for every event. Shapes are enumerated from standard tuning with explicit fret, span, finger-count and string-count limits; a chord with no playable shape returns an `unsatisfiable` diagnostic. Weights, profile limits and German/international spelling are specified in [ADR 0006](docs/adr/0006-guitar-voicing-and-capo.md). The M3 fixture is an automated invariant check, not musician-reviewed.
+
+### SATB four-part harmony
+
+```ts
+import {
+  harmonizeSATB,
+  createExactTime,
+  createSpelledPitch,
+} from '@potofcoffee/hymn-harmonizer';
+
+const result = harmonizeSATB({
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'E', accidental: 0, octave: 4 }),
+      start: createExactTime(0, 1),
+      duration: createExactTime(2, 1),
+    },
+  ],
+  chords: [
+    {
+      root: createSpelledPitch({ letter: 'C', accidental: 0, octave: 3 }),
+      quality: 'major',
+      start: createExactTime(0, 1),
+      duration: createExactTime(2, 1),
+    },
+  ],
+  keyHint: {
+    tonic: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+    mode: 'major',
+  },
+  profile: 'traditional',
+});
+
+if (result.status === 'success') {
+  const event = result.candidates[0]?.events[0];
+  [event?.soprano, event?.alto, event?.tenor, event?.bass];
+  result.candidates[0]?.score.total;
+  result.candidates[0]?.violations; // soft rule findings with voice pairs
+}
+```
+
+The soprano and chord timing are fixed inputs. Rules are classified as hard, soft or disabled by the `simple`, `traditional` and `strict` profiles; hard violations are pruned and an impossible input returns structured `unsatisfiable` diagnostics. Score weights, rule classification and limitations are specified in [ADR 0007](docs/adr/0007-satb-voice-leading.md). The M4 fixture verifies invariants and repeatability only; no human musician review has been performed.
 
 ## Licensing
 
