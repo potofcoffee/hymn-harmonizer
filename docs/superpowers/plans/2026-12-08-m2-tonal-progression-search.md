@@ -54,4 +54,4 @@
 - [x] Test multiple distinct original phrases, melody preservation, cadence, pinned constraints, and JSON round trips.
 - [x] Document API, weights, limits, and musical limitations.
 - [x] Run `npm ci`, `npm run check`, `npm audit --audit-level=low`, and `git diff --check`.
-- [ ] Commit and push the focused M2 implementation.
+- [x] Commit and push the focused M2 implementation.
