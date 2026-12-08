@@ -8,6 +8,8 @@ Use small hand-authored original phrases or properly licensed/public-domain melo
 
 The M0 fixture `tests/fixtures/original-phrase.json` is hand-authored original material with CC0 provenance metadata. M0 evaluates data invariants only; it does not claim musical quality or harmonization correctness.
 
+The M1 fixture `tests/fixtures/m1-original-fragment.json` is also original CC0 test material. Its integration assertions cover exact melody preservation, supplied chord symbol preservation, local passing-tone classification, fit scoring, diagnostics, and deterministic repeatability. These checks do not constitute human musical review or a claim of artistic quality.
+
 ## Required automated tests
 
 1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.

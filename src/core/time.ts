@@ -1,4 +1,5 @@
 import { ValidationError } from './errors.js';
+import { validateRecord } from './validation.js';
 
 /** An exact rational number with a positive denominator and reduced terms. */
 export interface ExactTime {
@@ -32,6 +33,26 @@ export function createExactTime(
     numerator: numerator / divisor,
     denominator: denominator / divisor,
   });
+}
+
+/** Validate an unknown JSON-shaped rational value at the supplied error path. */
+export function parseExactTime(input: unknown, path = '$'): ExactTime {
+  try {
+    const value = validateRecord(input, ['numerator', 'denominator']);
+    if (
+      typeof value.numerator !== 'number' ||
+      typeof value.denominator !== 'number'
+    ) {
+      throw new ValidationError('Invalid exact time', '$');
+    }
+    return createExactTime(value.numerator, value.denominator);
+  } catch (error) {
+    if (error instanceof ValidationError) {
+      const suffix = error.path === '$' ? '' : error.path.slice(1);
+      throw new ValidationError(error.message, `${path}${suffix}`);
+    }
+    throw error;
+  }
 }
 
 /** Add exact values and reject results outside JavaScript's safe integer range. */

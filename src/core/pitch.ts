@@ -75,7 +75,19 @@ export function samePitchClass(
   left: SpelledPitch,
   right: SpelledPitch,
 ): boolean {
-  const leftClass = (NATURAL_SEMITONES[left.letter] + left.accidental) % 12;
-  const rightClass = (NATURAL_SEMITONES[right.letter] + right.accidental) % 12;
-  return (leftClass + 12) % 12 === (rightClass + 12) % 12;
+  return pitchClass(left) === pitchClass(right);
+}
+
+/** Return the 12-TET pitch class in the range 0–11. */
+export function pitchClass(pitch: SpelledPitch): number {
+  const value = NATURAL_SEMITONES[pitch.letter] + pitch.accidental;
+  return ((value % 12) + 12) % 12;
+}
+
+/** Return a BigInt semitone coordinate for exact interval-size comparisons. */
+export function pitchHeight(pitch: SpelledPitch): bigint {
+  return (
+    BigInt(pitch.octave) * 12n +
+    BigInt(NATURAL_SEMITONES[pitch.letter] + pitch.accidental)
+  );
 }

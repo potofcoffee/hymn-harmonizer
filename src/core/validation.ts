@@ -4,6 +4,7 @@ import { ValidationError } from './errors.js';
 export function validateRecord(
   value: unknown,
   requiredFields: readonly string[],
+  path = '$',
 ): Readonly<Record<string, unknown>> {
   if (
     typeof value !== 'object' ||
@@ -12,7 +13,7 @@ export function validateRecord(
     (Object.getPrototypeOf(value) !== Object.prototype &&
       Object.getPrototypeOf(value) !== null)
   ) {
-    throw new ValidationError('Expected a plain object', '$');
+    throw new ValidationError('Expected a plain object', path);
   }
 
   const record = value as Record<string, unknown>;
@@ -20,7 +21,7 @@ export function validateRecord(
     if (!Object.hasOwn(record, field)) {
       throw new ValidationError(
         `Missing required field: ${field}`,
-        `$.${field}`,
+        `${path}.${field}`,
       );
     }
   }

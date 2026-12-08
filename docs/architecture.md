@@ -1,6 +1,6 @@
 # Architecture and data model
 
-**M0 status:** the package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, and structured validation errors are implemented. The pipeline and module responsibilities below remain proposed until their roadmap milestones are delivered.
+**M1 status:** the package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, structured validation, monophonic melody validation, supplied chord events, non-chord-tone classification, and guitar chord-symbol realization are implemented. Automatic harmony generation, physical guitar voicing, SATB, organ and adapters remain proposed.
 
 ## Separation of concerns
 
@@ -26,6 +26,8 @@ Harmony and arrangement must remain separate, but instrument profiles can influe
 - **Result:** bounded, ranked candidates with decomposed scores, rejected-constraint diagnostics and reproducibility/profile metadata.
 
 The current public primitives and their limits are recorded in [ADR 0001](adr/0001-exact-time.md), [ADR 0002](adr/0002-spelled-pitch.md), and [ADR 0003](adr/0003-public-contract.md).
+
+M1 adds `validateMelody`, `validateChordSequence`, and `realizeGuitarSymbols` at the package root. The implementation is split across `src/core/melody.ts`, `src/harmony/chord.ts`, `src/analysis/non-chord-tone.ts`, and `src/arrangement/guitar-symbols.ts`. Supplied chords are fixed inputs. Tone classification is onset-based, uses local neighboring notes only, and reports rather than repairs unexplained non-chord notes. The note-count score and unsupported cases are specified in [ADR 0004](adr/0004-supplied-chord-realization.md).
 
 German B/H versus international B/B-flat is a notation option, not an internal pitch-system change.
 

@@ -13,12 +13,14 @@ The repo begins as a **documentation-only specification**. Treat each milestone 
 
 Completed in the M0 foundation commit. The browser bundle smoke test and exact-time serialization test are also part of `npm run check`.
 
-## M1 — Supplied-chord realization baseline
+## M1 — Supplied-chord realization baseline — complete
 
 - Accept a monophonic melody and explicit chord sequence with stable timing.
 - Validate chord compatibility and pinned constraints, classify basic non-chord tones.
 - Implement a simple guitar chord-symbol arrangement and deterministic scoring.
 - Exit: end-to-end tested original melody with user-supplied chords, diagnostics, repeatability.
+
+Completed in the M1 implementation commit. The original fixture verifies preserved melody timing, pinned chord symbols, basic tone classifications, score output, and repeatability.
 
 ## M2 — Automatic tonal chord generation
 
@@ -61,7 +63,7 @@ Completed in the M0 foundation commit. The browser bundle smoke test and exact-t
 
 ## Starting instructions for Codex
 
-**First task: implement M0 only.** Inspect the docs, establish tooling, choose and document timing/pitch models in ADRs, implement the smallest primitives and tests, configure CI, run checks, and commit a reviewable change. Do not start automatic harmony generation until the foundation and invariants are verified.
+**Next task: implement M2 only.** Keep progression search separate from the M1 supplied-chord realization path. Inspect the docs, document ranking and constraint decisions, add tests before implementation, and do not bundle guitar fingering or later arrangement milestones into automatic progression generation.
 
 ## Deliberate open decisions
 

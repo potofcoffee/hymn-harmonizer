@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: foundation implemented.** M0 provides validated spelled pitches, exact rational time, structured input errors, and a strict ESM TypeScript package. Harmonization, chord generation, and instrument arrangements remain future work.
+**Status: M1 baseline implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, and a deterministic guitar chord-symbol realization baseline. Automatic chord generation, physical guitar voicings, SATB, and organ arrangements remain future work.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -84,15 +84,37 @@ import {
   createExactTime,
   createSpelledPitch,
   pitchToString,
+  realizeGuitarSymbols,
 } from '@potofcoffee/hymn-harmonizer';
 
 const pitch = createSpelledPitch({ letter: 'C', accidental: 1, octave: 4 });
-const duration = createExactTime(3, 8);
+const zero = createExactTime(0, 1);
+const quarter = createExactTime(1, 4);
 pitchToString(pitch); // 'C#4'
-duration; // { numerator: 3, denominator: 8 }
+
+const result = realizeGuitarSymbols({
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+      start: zero,
+      duration: quarter,
+    },
+  ],
+  chords: [
+    {
+      root: createSpelledPitch({ letter: 'C', accidental: 0, octave: 3 }),
+      quality: 'major',
+      start: zero,
+      duration: quarter,
+    },
+  ],
+});
+result.guitarSymbols[0]?.symbol; // 'C'
+result.score.fitScore; // 100
 ```
 
-Pitch spelling is retained independently from pitch-class comparison. Exact time is represented as a reduced safe-integer numerator and positive denominator, with explicit string serialization helpers. See [the ADRs](docs/adr/) for the chosen limits and error contract.
+Pitch spelling is retained independently from pitch-class comparison. Exact time is represented as a reduced safe-integer numerator and positive denominator. M1 preserves the melody and all supplied chord symbols, classifies chord/passing/neighbor/other tones, and reports a deterministic note-count fit score plus diagnostics. The score is a coarse fit signal, not confidence or a claim of artistic quality. Chord symbols do not imply playable guitar fingering. See [the ADRs](docs/adr/) for data, score and error contracts.
 
 ## Licensing
 

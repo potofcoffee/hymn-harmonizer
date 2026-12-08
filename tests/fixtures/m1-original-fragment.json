@@ -1,0 +1,76 @@
+{
+  "id": "m1-original-fragment-01",
+  "title": "Original five-note fragment",
+  "provenance": {
+    "author": "Hymn Harmonizer contributors",
+    "status": "Original test material",
+    "license": "CC0-1.0",
+    "notes": "Hand-authored for M1 invariant tests; not derived from a published hymn, arrangement, recording, or edition."
+  },
+  "input": {
+    "melody": [
+      {
+        "kind": "note",
+        "pitch": { "letter": "C", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 0, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "D", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 1, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "E", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 2, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "G", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 3, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "E", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 4, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      }
+    ],
+    "chords": [
+      {
+        "root": { "letter": "C", "accidental": 0, "octave": 3 },
+        "quality": "major",
+        "start": { "numerator": 0, "denominator": 1 },
+        "duration": { "numerator": 3, "denominator": 1 }
+      },
+      {
+        "root": { "letter": "G", "accidental": 0, "octave": 3 },
+        "quality": "major",
+        "start": { "numerator": 3, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "root": { "letter": "C", "accidental": 0, "octave": 3 },
+        "quality": "major",
+        "start": { "numerator": 4, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      }
+    ]
+  },
+  "expected": {
+    "symbols": ["C", "G", "C"],
+    "classifications": [
+      "chord-tone",
+      "passing-tone",
+      "chord-tone",
+      "chord-tone",
+      "chord-tone"
+    ],
+    "fitScore": 95,
+    "diagnostics": []
+  }
+}
