@@ -20,6 +20,8 @@ The M5 fixture `tests/fixtures/m5-original-organ.json` is an original CC0 four-b
 
 The M6 fixture `tests/fixtures/m6-original-score.json` is an original CC0 score with provenance metadata. Integration assertions check exact round trips through ChordPro, ABC, MusicXML and MIDI, idempotent re-export, and a melody -> generated progression -> export -> import -> guitar/SATB/organ arrangement path. It verifies format invariants only; no third-party validator or musician has reviewed the encoded files.
 
+The M7+ fixture `tests/fixtures/m7-original-modal.json` is an original CC0 D-Dorian phrase with provenance metadata. Integration assertions check modal key recognition, that generated modal chords stay inside the spelled mode, success under all five harmonic profiles, repeatability, JSON round trips, and a modal phrase -> generated progression -> guitar/baroque-SATB/organ/ABC path. It documents automated profile compatibility only; no musician has reviewed the modal or historical style results.
+
 ## Required automated tests
 
 1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.

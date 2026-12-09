@@ -16,7 +16,8 @@ if (
   !result.outputFiles[0].text.includes('harmonizeSATB') ||
   !result.outputFiles[0].text.includes('arrangeOrgan') ||
   !result.outputFiles[0].text.includes('exportMusicXml') ||
-  !result.outputFiles[0].text.includes('exportMidi')
+  !result.outputFiles[0].text.includes('exportMidi') ||
+  !result.outputFiles[0].text.includes('generateStyledProgressions')
 ) {
   throw new Error('Browser bundle smoke test failed');
 }

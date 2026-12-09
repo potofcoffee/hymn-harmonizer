@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: M6 adapters implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, physically validated standard-tuning guitar shapes with capo and notation policies, bounded four-part SATB harmonization, ergonomic organ layouts, and dependency-free ChordPro, ABC, MusicXML and MIDI round-trip adapters. Expanded musical languages remain future work.
+**Status: M7+ expanded musical languages implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor and modal key evidence, bounded ranked diatonic/modal progression search with style profiles, physically validated standard-tuning guitar shapes with capo and notation policies, bounded four-part SATB harmonization, ergonomic organ layouts, and dependency-free ChordPro, ABC, MusicXML and MIDI round-trip adapters. No learned or cloud service is required.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -277,6 +277,35 @@ The `manualiter` profile never emits a pedal; `congregational` keeps the melody 
 ### Format adapters
 
 `validateScoreDocument` wraps a title, melody, timed chords and optional key/meter hints. `exportChordPro`/`parseChordPro`, `exportAbc`/`parseAbc`, `exportMusicXml`/`parseMusicXml` and `exportMidi`/`parseMidi` round-trip that document on a shared 480-ticks-per-quarter grid. Parsers are bounded and reject DTDs, unknown entities, running MIDI status and malformed input; unrepresentable durations are rejected rather than rounded. See [docs/adapters.md](docs/adapters.md) and [ADR 0009](docs/adr/0009-adapter-boundary.md) for mappings, lossy fields, browser budgets and semver expectations. Fixtures verify format round trips only; no third-party validator or human review has been used.
+
+### Modal and styled harmony
+
+```ts
+import {
+  createExactTime,
+  createSpelledPitch,
+  generateStyledProgressions,
+} from '@potofcoffee/hymn-harmonizer';
+
+const melody = [
+  {
+    kind: 'note',
+    pitch: createSpelledPitch({ letter: 'D', accidental: 0, octave: 4 }),
+    start: createExactTime(0, 1),
+    duration: createExactTime(1, 1),
+  },
+];
+const result = generateStyledProgressions({
+  melody,
+  profile: 'modal',
+  keyHint: {
+    tonic: createSpelledPitch({ letter: 'D', accidental: 0, octave: 4 }),
+    mode: 'dorian',
+  },
+});
+```
+
+`analyzeModalCandidates` ranks eight spelled modes (including harmonic minor) with raw, inspectable evidence. `generateStyledProgressions` adds immutable `diatonic`, `modal`, `romantic`, `pop-worship` and `baroque` grammars; the romantic profile adds diatonic sevenths and secondary dominants, pop/worship prefers an I–V–vi–IV loop, and baroque emphasizes dominant-to-tonic cadences. The new `baroque` SATB profile makes leading-tone resolution hard. All APIs are additive, bounded, deterministic and free of learned/cloud ranking. See [ADR 0010](docs/adr/0010-expanded-musical-languages.md); fixtures verify automated compatibility only, not musician review.
 
 ## Licensing
 

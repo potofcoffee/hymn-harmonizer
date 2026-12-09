@@ -65,15 +65,17 @@ Completed in the M5 implementation commit. `arrangeOrgan`, immutable organ profi
 
 Completed in the M6 implementation commit. All four adapters pair `exportX`/`parseX` around a validated canonical `ScoreDocument` on a 480-ticks-per-quarter grid, with defensive bounds and exact round trips in the supported subsets. The original CC0 fixture verifies cross-format round trips and downstream arrangement use. Browser bundles are budgeted at 128 KiB minified / 48 KiB gzip. No third-party validator or human review has been performed; see [ADR 0009](adr/0009-adapter-boundary.md) and [docs/adapters.md](adapters.md) for mappings, lossy fields and semver expectations.
 
-## M7+ — Expanded musical languages
+## M7+ — Expanded musical languages — complete
 
 - Modal and historical melodies, richer tonal grammar, modern pop/worship profiles, advanced arrangement profiles.
 - Optional learned ranking may be researched but must never become a required cloud dependency.
 - Exit: profile-specific reviewed fixtures and documented compatibility.
 
+Completed in the M7+ implementation commit. `analyzeModalCandidates` ranks eight spelled modes with raw evidence; `generateStyledProgressions` and `HARMONIC_PROFILES` add diatonic, modal, romantic, pop-worship and baroque grammars; an additive `baroque` SATB profile makes leading-tone resolution hard. All new APIs are bounded, deterministic and dependency-free; no learned ranking or cloud service is required. The original CC0 modal fixture verifies automated profile compatibility and downstream arrangement/adapter use. **The human-reviewed golden-fixture exit criterion is not met**: no musician has reviewed the results, and compatibility claims are limited to the documented automated invariants. See [ADR 0010](adr/0010-expanded-musical-languages.md).
+
 ## Starting instructions for Codex
 
-**Next task: implement M7+ only.** Add modal/historical profiles and expanded musical languages incrementally; do not change the established harmony, arrangement or adapter contracts without an ADR and migration note.
+**All roadmap milestones are implemented.** Future work requires a new roadmap entry, an ADR and a migration note before changing the established harmony, arrangement or adapter contracts. Human review of musical fixtures remains outstanding.
 
 ## Deliberate open decisions
 

@@ -34,6 +34,36 @@ export type {
   TonalKeyHint,
   TonalMode,
 } from './analysis/key-analysis.js';
+export {
+  analyzeModalCandidates,
+  spellModalScale,
+} from './analysis/modal-analysis.js';
+export type {
+  ModalKeyCandidate,
+  ModalKeyHint,
+  ModalMode,
+} from './analysis/modal-analysis.js';
+export {
+  HARMONIC_PROFILES,
+  HARMONIC_WEIGHTS,
+  getHarmonicProfile,
+  parseHarmonicProfileName,
+} from './profiles/harmonic-profiles.js';
+export type {
+  HarmonicProfile,
+  HarmonicProfileName,
+} from './profiles/harmonic-profiles.js';
+export { generateStyledProgressions } from './harmony/styled-progression-search.js';
+export type {
+  StyledCandidate,
+  StyledProgressionResult,
+  StyledScore,
+  StyledSearchOptions,
+  StyledSearchStats,
+  StyledSuccess,
+  StyledUnsatisfiable,
+  StyledUnsatisfiableDiagnostic,
+} from './harmony/styled-progression-search.js';
 export { generateProgressions } from './harmony/progression-search.js';
 export type {
   PinnedChordHint,

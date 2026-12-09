@@ -19,8 +19,21 @@ All profiles require at least three played strings and at most four distinct fre
 | simple      | 12   | 3          | soft    | off     | soft      | off             | soft                 | soft             |
 | traditional | 16   | 5          | soft    | soft    | hard      | soft            | hard                 | soft             |
 | strict      | 24   | 8          | hard    | hard    | hard      | hard            | hard                 | hard             |
+| baroque     | 24   | 8          | hard    | hard    | hard      | hard            | hard                 | hard             |
 
-Range and crossing are hard in all three profiles; large leaps are soft and leading-tone resolution is soft in `traditional`/`strict`, disabled in `simple`. These are rule policies, not claims of historical authenticity. An explicit `keyHint` is recommended when the progression does not begin on the tonic.
+Range and crossing are hard in all four profiles; large leaps are soft, leading-tone resolution is disabled in `simple`, soft in `traditional`/`strict` and hard in the new `baroque` profile. These are rule policies, not claims of historical authenticity. An explicit `keyHint` is recommended when the progression does not begin on the tonic. The baroque profile can be unsatisfiable where `traditional` succeeds.
+
+## Harmonic grammar profiles (implemented in M7+)
+
+| Profile     | Vocabulary                              | Leading tone    | Style preference                 |
+| ----------- | --------------------------------------- | --------------- | -------------------------------- |
+| diatonic    | triads                                  | raised in minor | M2-compatible default            |
+| modal       | mode diatonic triads                    | unaltered       | modal finalis bonus              |
+| romantic    | triads + sevenths + secondary dominants | raised in minor | cadence emphasis                 |
+| pop-worship | triads                                  | unaltered       | I–V–vi–IV loop bonus             |
+| baroque     | triads                                  | raised in minor | strong dominant-to-tonic cadence |
+
+All five are immutable policies in `HARMONIC_PROFILES`; weights are centralized in `HARMONIC_WEIGHTS`. No profile silently changes another profile's vocabulary or weights.
 
 ## Organ profiles (implemented in M5)
 

@@ -22,7 +22,7 @@ export type SatbRuleName =
 export type SatbRuleSeverity = 'hard' | 'soft' | 'disabled';
 
 /** Three immutable historical-style policies, not claims of stylistic authenticity. */
-export type SatbProfileName = 'simple' | 'traditional' | 'strict';
+export type SatbProfileName = 'simple' | 'traditional' | 'strict' | 'baroque';
 
 /** Inclusive sounding range for one voice. */
 export interface SatbRange {
@@ -131,6 +131,12 @@ const STRICT_RULES: Readonly<Record<SatbRuleName, SatbRuleSeverity>> =
     'leading-tone-resolution': 'soft',
   });
 
+const BAROQUE_RULES: Readonly<Record<SatbRuleName, SatbRuleSeverity>> =
+  Object.freeze({
+    ...STRICT_RULES,
+    'leading-tone-resolution': 'hard',
+  });
+
 /** Immutable built-in style profiles. */
 export const SATB_PROFILES: Readonly<Record<SatbProfileName, SatbProfile>> =
   Object.freeze({
@@ -182,6 +188,22 @@ export const SATB_PROFILES: Readonly<Record<SatbProfileName, SatbProfile>> =
       maxCandidates: 8,
       maxSlices: 64,
     }),
+    baroque: Object.freeze({
+      name: 'baroque',
+      ranges: Object.freeze({
+        soprano: range('C', 0, 4, 'G', 0, 5),
+        alto: range('G', 0, 3, 'D', 0, 5),
+        tenor: range('C', 0, 3, 'G', 0, 4),
+        bass: range('E', 0, 2, 'C', 0, 4),
+      }),
+      rules: BAROQUE_RULES,
+      maxSemitonesBetweenUpperVoices: 12,
+      maxPitchCandidatesPerVoice: 16,
+      maxCombinationsPerSlice: 6144,
+      beamWidth: 24,
+      maxCandidates: 8,
+      maxSlices: 64,
+    }),
   });
 
 /** Validate an optional profile name; absent means traditional. */
@@ -189,9 +211,14 @@ export function parseSatbProfileName(input: unknown): SatbProfileName {
   if (input === undefined) {
     return 'traditional';
   }
-  if (input !== 'simple' && input !== 'traditional' && input !== 'strict') {
+  if (
+    input !== 'simple' &&
+    input !== 'traditional' &&
+    input !== 'strict' &&
+    input !== 'baroque'
+  ) {
     throw new ValidationError(
-      'Profile must be simple, traditional or strict',
+      'Profile must be simple, traditional, strict or baroque',
       '$.profile',
     );
   }

@@ -12,6 +12,10 @@ Start with major and minor, diatonic triads, simple predominant–dominant–ton
 
 M2 currently provides major/minor evidence ranking (not probabilistic certainty), a caller-supplied hard key hint, simple phrase-ending evidence, and bounded diatonic triad alternatives. Passing and neighbor onsets are excluded from the default harmonic change points. Phrase endings can receive tonic and V-to-I bonuses. Minor uses a raised leading tone to allow a major dominant and leading-tone diminished triad. Exact heuristic weights and limitations are in [ADR 0005](adr/0005-tonal-progression-search.md); the implementation does not yet model suspensions, meter/accent, inversions, or context-sensitive dissonance resolution.
 
+## Modal and expanded styles
+
+M7+ spells eight scale families from a written tonic: the seven church modes plus harmonic minor. Evidence counts in-scale notes, out-of-scale notes, tonic phrase endings and mode-characteristic degrees; it is raw evidence, not certainty. The `modal` harmonic profile uses each mode's diatonic triads without raising the minor leading tone and rewards a finalis on the tonic. `diatonic` keeps the M2 major/minor behavior, `romantic` adds diatonic sevenths and a limited set of secondary dominants, `pop-worship` prefers an I–V–vi–IV loop, and `baroque` rewards dominant-to-tonic cadences. All are bounded deterministic ranking policies. The styles are 12-TET diatonic approximations: no historical temperament, chant grammar, ornamentation, inversion-specific doubling or meter/accent analysis is modeled. See [ADR 0010](adr/0010-expanded-musical-languages.md).
+
 ## SATB
 
 For traditional four-part textures, evaluate S/A/T/B ranges, spacing, crossing/overlap, parallel and direct perfect fifths/octaves, singable leaps, tendency tones, dissonance preparation/resolution, doubling, chord completeness and cadence behavior. All are **contextual** and configurable as hard/soft/disabled by style. Preserve soprano melody unless transformation is explicit.

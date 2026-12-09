@@ -218,8 +218,8 @@ describe('SATB harmonization', () => {
       }),
     ).toThrowError('No soprano note sounds at a chord onset');
     expect(() =>
-      harmonizeSATB({ ...basicInput(), profile: 'baroque' }),
-    ).toThrowError('Profile must be simple, traditional or strict');
+      harmonizeSATB({ ...basicInput(), profile: 'fantasy' }),
+    ).toThrowError('Profile must be simple, traditional, strict or baroque');
     for (const options of [
       { beamWidth: 33 },
       { maxCandidates: 11 },

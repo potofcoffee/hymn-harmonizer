@@ -11,7 +11,9 @@ import {
   parseMidi,
   parseMusicXml,
   createSpelledPitch,
+  analyzeModalCandidates,
   generateProgressions,
+  generateStyledProgressions,
   harmonizeSATB,
   pitchClass,
   pitchHeight,
@@ -125,6 +127,33 @@ const organ = arrangeOrgan({
   ],
 });
 const firstOrganEvent = organ.candidates[0]?.events[0];
+const modalKey = {
+  tonic: createSpelledPitch({ letter: 'D', accidental: 0, octave: 4 }),
+  mode: 'dorian',
+};
+const modalCandidates = analyzeModalCandidates({
+  melody: [
+    {
+      kind: 'note',
+      pitch: modalKey.tonic,
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  keyHint: modalKey,
+});
+const styled = generateStyledProgressions({
+  melody: [
+    {
+      kind: 'note',
+      pitch: modalKey.tonic,
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  keyHint: modalKey,
+  profile: 'modal',
+});
 const adapterScore = {
   title: 'Smoke',
   melody: [
@@ -188,7 +217,11 @@ if (
       ...firstOrganEvent.leftHand.map((pitch) => Number(pitchHeight(pitch))),
     )
   ) ||
-  !adaptersRoundTrip
+  !adaptersRoundTrip ||
+  modalCandidates.length !== 1 ||
+  modalCandidates[0]?.mode !== 'dorian' ||
+  styled.status !== 'success' ||
+  styled.candidates.length === 0
 ) {
   throw new Error('ESM package import smoke test failed');
 }

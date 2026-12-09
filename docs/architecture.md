@@ -1,6 +1,6 @@
 # Architecture and data model
 
-**M6 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, bounded diatonic progression search, physically validated standard-tuning guitar voicings with capo and notation policies, bounded four-part SATB harmonization, ergonomic organ layouts, and dependency-free ChordPro/ABC/MusicXML/MIDI adapters are implemented.
+**M7+ status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, major/minor and modal key evidence, bounded diatonic/modal styled progression search, physically validated standard-tuning guitar voicings with capo and notation policies, bounded four-part SATB harmonization including a baroque profile, ergonomic organ layouts, and dependency-free ChordPro/ABC/MusicXML/MIDI adapters are implemented.
 
 ## Separation of concerns
 
@@ -40,6 +40,8 @@ M4 keeps voice leading separate from both harmony choice and guitar fingering. `
 M5 keeps organ ergonomics separate from SATB voice leading and guitar shapes. `profiles/organ-profiles.ts` defines manualiter, congregational and festive hard limits, rule severities and budgets; `arrangement/organ-rules.ts` evaluates one hand/pedal layout purely; `arrangement/organ.ts` validates fixed melody/chords, generates range-bounded hand and pedal candidates and runs the bounded beam search. Pedal tones are derived from the same spelled chord-tone helper as M4, but no SATB voicing is reused. See [ADR 0008](adr/0008-organ-ergonomics.md) for ranges, weights, limits and diagnostics.
 
 M6 keeps serialization isolated from all arrangement logic. `adapters/document.ts` defines the canonical `ScoreDocument`, the 480-tick grid and shared key/label/pitch helpers; `adapters/chordpro.ts`, `adapters/abc.ts`, `adapters/musicxml.ts` and `adapters/midi.ts` each implement a paired export/parse implementation with bounded, defensive input handling. Adapters never import an arranger or a progression search. The browser smoke build enforces a 128 KiB minified / 48 KiB gzip budget. See [ADR 0009](adr/0009-adapter-boundary.md) and [docs/adapters.md](adapters.md) for mappings, lossy fields and versioning.
+
+M7+ adds expanded languages without altering M0–M6 contracts. `analysis/modal-analysis.ts` spells and ranks eight modal scale families with raw evidence; `profiles/harmonic-profiles.ts` holds immutable grammar policies; `harmony/styled-progression-search.ts` runs a bounded deterministic beam over mode-specific chord vocabularies. The generated `TimedChord` values feed existing arrangers and adapters unchanged. An additional `baroque` SATB profile is additive to `SATB_PROFILES`. No learned ranking or network service is used. See [ADR 0010](adr/0010-expanded-musical-languages.md).
 
 ## Provisional interfaces
 

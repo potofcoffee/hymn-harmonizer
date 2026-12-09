@@ -1,6 +1,6 @@
 # Harmonization algorithm strategy
 
-M2 implements the bounded search subset described here, M3 adds the guitar instrument-realization phase, M4 adds the SATB voice-leading phase, and M5 adds the organ ergonomics phase. Joint ranking across targets beyond a single instrument, learned ranking, and adapters remain design specifications.
+M2 implements the bounded search subset described here, M3 adds the guitar instrument-realization phase, M4 adds the SATB voice-leading phase, M5 adds the organ ergonomics phase, and M6 adds format adapters. M7+ adds modal analysis and profile-driven harmonic grammars. Joint ranking across targets beyond a single instrument and optional learned ranking remain design specifications; neither is required.
 
 ## Phase-separated search
 
@@ -19,6 +19,8 @@ Guitar realization enumerates at most 100000 fret patterns per voicing query, ke
 SATB generation enumerates chord tones within each voice's range (at most 16 pitches per voice), evaluates at most 8192 combinations per slice in a beam of at most 32 states over at most 64 chord onsets. Each slice is checked by a pure rule evaluator; hard-classified rules prune states while soft-classified rules contribute weighted components and inspectable findings. Candidate ranking uses total score, fewer findings and insertion order, then deduplicates spelled pitch signatures. The soprano and chord timings are fixed; the result is a set of bounded alternatives, not a proof of stylistic correctness. Rule classification, weights and limits are specified in [ADR 0007](adr/0007-satb-voice-leading.md).
 
 Organ generation enumerates hand subsets and pedal tones inside profile ranges, capped at 16 pitches per hand and 8192 layouts per slice, searched in a beam of at most 32 states over at most 64 chord onsets. A pure evaluator prunes hard ergonomic violations (ranges, spans, hand ordering, chord-tone membership and pedal leaps where enabled) and scores soft preferences (pedal motion, root position, cadence, melody clarity, manual completeness and festive enrichment). Pedal suggestions are therefore chord tones by construction. Ranking and serialization follow the same deterministic tie-break and deduplication contract as M4. Ranges, weights and limits are specified in [ADR 0008](adr/0008-organ-ergonomics.md).
+
+Styled modal generation ranks eight spelled scale families by raw note/phrase evidence, then searches mode-specific chord vocabularies with the same bounded beam as M2. The harmonic profile controls whether sevenths, secondary dominants, a raised minor leading tone, loop bias or cadence bonuses enter the vocabulary and score; hard pins and key hints are never relaxed. Output remains ordinary timed chords consumable by every arranger and adapter. See [ADR 0010](adr/0010-expanded-musical-languages.md).
 
 ## Hard constraints versus scores
 

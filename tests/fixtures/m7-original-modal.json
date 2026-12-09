@@ -1,0 +1,54 @@
+{
+  "provenance": {
+    "title": "Original D Dorian phrase for expanded-language fixtures",
+    "creator": "Original test material authored for Hymn Harmonizer",
+    "license": "CC0-1.0",
+    "modifications": "None",
+    "evaluation": "Automated profile-compatibility fixture; not musician-reviewed"
+  },
+  "input": {
+    "profile": "modal",
+    "keyHint": {
+      "tonic": { "letter": "D", "accidental": 0, "octave": 4 },
+      "mode": "dorian"
+    },
+    "melody": [
+      {
+        "kind": "note",
+        "pitch": { "letter": "D", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 0, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "E", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 1, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "F", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 2, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "A", "accidental": 0, "octave": 4 },
+        "start": { "numerator": 3, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "C", "accidental": 0, "octave": 5 },
+        "start": { "numerator": 4, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      },
+      {
+        "kind": "note",
+        "pitch": { "letter": "D", "accidental": 0, "octave": 5 },
+        "start": { "numerator": 5, "denominator": 1 },
+        "duration": { "numerator": 1, "denominator": 1 }
+      }
+    ]
+  }
+}
