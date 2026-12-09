@@ -57,11 +57,13 @@ Completed in the M4 implementation commit. `harmonizeSATB`, `spellChordTone`, im
 
 Completed in the M5 implementation commit. `arrangeOrgan`, immutable organ profiles, `ORGAN_WEIGHTS` and the pure organ rule evaluator are exported from the package root. The original CC0 fixture verifies fixed melody, exact timing, chord-tone pedal notes, hand ranges/spans/ordering, repeatability and serialized results. Known limitations are documented in [ADR 0008](adr/0008-organ-ergonomics.md): no registration, fingerings, toe-heel technique, ties or phrase-aware pedaling, and no organist has played or reviewed the fixture.
 
-## M6 — Portability and adapters
+## M6 — Portability and adapters — complete
 
 - Add MusicXML, ChordPro, ABC and MIDI incrementally, each with robust parsing/export tests.
 - Optimize browser bundles and budgets; document public API and semver migration expectations.
 - Exit: target round-trips and independent format validation where practical.
+
+Completed in the M6 implementation commit. All four adapters pair `exportX`/`parseX` around a validated canonical `ScoreDocument` on a 480-ticks-per-quarter grid, with defensive bounds and exact round trips in the supported subsets. The original CC0 fixture verifies cross-format round trips and downstream arrangement use. Browser bundles are budgeted at 128 KiB minified / 48 KiB gzip. No third-party validator or human review has been performed; see [ADR 0009](adr/0009-adapter-boundary.md) and [docs/adapters.md](adapters.md) for mappings, lossy fields and semver expectations.
 
 ## M7+ — Expanded musical languages
 
@@ -71,7 +73,7 @@ Completed in the M5 implementation commit. `arrangeOrgan`, immutable organ profi
 
 ## Starting instructions for Codex
 
-**Next task: implement M6 only.** Add adapters incrementally with robust parsing/export tests; do not change the established harmony or arrangement cores.
+**Next task: implement M7+ only.** Add modal/historical profiles and expanded musical languages incrementally; do not change the established harmony, arrangement or adapter contracts without an ADR and migration note.
 
 ## Deliberate open decisions
 

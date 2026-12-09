@@ -173,3 +173,33 @@ export type {
   OrganRuleName,
   OrganRuleSeverity,
 } from './profiles/organ-profiles.js';
+export {
+  ADAPTER_TICKS_PER_QUARTER,
+  abcToKey,
+  exactTimeToTicks,
+  formatChordSymbol,
+  formatExactTime,
+  formatPitchName,
+  keyFromFifths,
+  keyToAbc,
+  keyToFifths,
+  parseChordSymbol,
+  parseExactTimeText,
+  parsePitchName,
+  ticksToExactTime,
+  validateScoreDocument,
+} from './adapters/document.js';
+export type {
+  AdapterKeyHint,
+  AdapterMeter,
+  ScoreDocument,
+} from './adapters/document.js';
+export { exportChordPro, parseChordPro } from './adapters/chordpro.js';
+export { exportAbc, parseAbc } from './adapters/abc.js';
+export {
+  exportMusicXml,
+  parseMusicXml,
+  parseXml,
+} from './adapters/musicxml.js';
+export type { XmlNode } from './adapters/musicxml.js';
+export { exportMidi, parseMidi } from './adapters/midi.js';

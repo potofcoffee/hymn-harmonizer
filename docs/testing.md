@@ -18,6 +18,8 @@ The M4 fixture `tests/fixtures/m4-original-satb.json` is an original CC0 four-ba
 
 The M5 fixture `tests/fixtures/m5-original-organ.json` is an original CC0 four-bar phrase with provenance metadata. Integration assertions check at least three ranked layouts, fixed melody and exact chord timing, melody-on-top of the right hand, chord-tone membership, hand spans and ordering, manual/pedal ranges, chord-tone pedal notes, repeatability, JSON round trips, and a melody -> generated progression -> organ arrangement path. It verifies ergonomic invariants only; no organist has played or reviewed the settings.
 
+The M6 fixture `tests/fixtures/m6-original-score.json` is an original CC0 score with provenance metadata. Integration assertions check exact round trips through ChordPro, ABC, MusicXML and MIDI, idempotent re-export, and a melody -> generated progression -> export -> import -> guitar/SATB/organ arrangement path. It verifies format invariants only; no third-party validator or musician has reviewed the encoded files.
+
 ## Required automated tests
 
 1. **Theory primitives:** enharmonic identity versus spelling, transposition, interval direction, key/mode, accidentals, rational time, rests and pickup measures.
@@ -27,9 +29,9 @@ The M5 fixture `tests/fixtures/m5-original-organ.json` is an original CC0 four-b
 5. **SATB:** melody preservation, voice ranges/ordering, parallels, tendency-tone handling, chord completeness and diagnostics. M4 tests evaluate each rule in isolation, verify profile severity (hard/soft/disabled), assert that hard violations are pruned, check that decomposed score components sum to the total, and confirm that impossible ranges produce structured unsatisfiable diagnostics.
 6. **Organ:** pedal/manual limits, hand-span and melodic clarity. M5 tests evaluate each organ rule in isolation, assert that manualiter emits no pedal, that pedals sound chord tones, that spans/order/ranges are enforced as hard constraints, and that impossible ranges produce structured unsatisfiable diagnostics.
 7. **Determinism:** same input and policy -> identical ordered results; seed recorded when relevant.
-8. **Exports:** JSON round-trip; independent structural validation for implemented music formats.
+8. **Exports:** JSON round-trip; independent structural validation for implemented music formats. M6 tests assert exact document round trips for all four adapters, safe XML subset parsing (DTD/entity rejection), bounded MIDI event parsing, and actionable errors for unrepresentable durations and malformed input.
 9. **Performance:** bounded worst-case behavior, graceful cancellation/exhaustion, memory constraints.
-10. **Portability:** ESM imports and browser bundle smoke test.
+10. **Portability:** ESM imports, browser bundle smoke test and enforced 128 KiB minified / 48 KiB gzip budgets for the full ESM entry point. ESM smoke checks all four adapter round trips from the emitted package.
 
 ## Golden musical review
 

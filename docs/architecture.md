@@ -1,6 +1,6 @@
 # Architecture and data model
 
-**M5 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, bounded diatonic progression search, physically validated standard-tuning guitar voicings with capo and notation policies, bounded four-part SATB harmonization, and ergonomic organ layouts are implemented. Adapters remain proposed.
+**M6 status:** package foundation, root ESM exports, `SpelledPitch`, `ExactTime`, validated melody and supplied chord events, basic non-chord-tone classification, guitar chord-symbol realization, key evidence analysis, bounded diatonic progression search, physically validated standard-tuning guitar voicings with capo and notation policies, bounded four-part SATB harmonization, ergonomic organ layouts, and dependency-free ChordPro/ABC/MusicXML/MIDI adapters are implemented.
 
 ## Separation of concerns
 
@@ -38,6 +38,8 @@ M3 keeps instrument realization separate from harmony choice. `arrangement/guita
 M4 keeps voice leading separate from both harmony choice and guitar fingering. `harmony/chord-spelling.ts` spells chord tones with correct diatonic letters and accidentals; `profiles/satb-profiles.ts` classifies each voice-leading rule as hard, soft or disabled and holds immutable ranges and budgets; `arrangement/satb-rules.ts` evaluates one four-voice slice purely; `arrangement/satb.ts` validates fixed soprano/chord input and runs the bounded beam search. Chord tone sets remain centralized in `harmony/chord.ts`. See [ADR 0007](adr/0007-satb-voice-leading.md) for rule classification, weights, bounds and diagnostics.
 
 M5 keeps organ ergonomics separate from SATB voice leading and guitar shapes. `profiles/organ-profiles.ts` defines manualiter, congregational and festive hard limits, rule severities and budgets; `arrangement/organ-rules.ts` evaluates one hand/pedal layout purely; `arrangement/organ.ts` validates fixed melody/chords, generates range-bounded hand and pedal candidates and runs the bounded beam search. Pedal tones are derived from the same spelled chord-tone helper as M4, but no SATB voicing is reused. See [ADR 0008](adr/0008-organ-ergonomics.md) for ranges, weights, limits and diagnostics.
+
+M6 keeps serialization isolated from all arrangement logic. `adapters/document.ts` defines the canonical `ScoreDocument`, the 480-tick grid and shared key/label/pitch helpers; `adapters/chordpro.ts`, `adapters/abc.ts`, `adapters/musicxml.ts` and `adapters/midi.ts` each implement a paired export/parse implementation with bounded, defensive input handling. Adapters never import an arranger or a progression search. The browser smoke build enforces a 128 KiB minified / 48 KiB gzip budget. See [ADR 0009](adr/0009-adapter-boundary.md) and [docs/adapters.md](adapters.md) for mappings, lossy fields and versioning.
 
 ## Provisional interfaces
 

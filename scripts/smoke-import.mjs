@@ -2,6 +2,14 @@ import {
   arrangeGuitar,
   arrangeOrgan,
   createExactTime,
+  exportAbc,
+  exportChordPro,
+  exportMidi,
+  exportMusicXml,
+  parseAbc,
+  parseChordPro,
+  parseMidi,
+  parseMusicXml,
   createSpelledPitch,
   generateProgressions,
   harmonizeSATB,
@@ -117,6 +125,37 @@ const organ = arrangeOrgan({
   ],
 });
 const firstOrganEvent = organ.candidates[0]?.events[0];
+const adapterScore = {
+  title: 'Smoke',
+  melody: [
+    {
+      kind: 'note',
+      pitch: createSpelledPitch({ letter: 'C', accidental: 0, octave: 4 }),
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+  chords: [
+    {
+      root: createSpelledPitch({ letter: 'C', accidental: 0, octave: 3 }),
+      quality: 'major',
+      start: createExactTime(0, 1),
+      duration: createExactTime(1, 1),
+    },
+  ],
+};
+const adapterResults = [
+  parseChordPro(exportChordPro(adapterScore)),
+  parseAbc(exportAbc(adapterScore)),
+  parseMusicXml(exportMusicXml(adapterScore)),
+  parseMidi(exportMidi(adapterScore)),
+];
+const adaptersRoundTrip = adapterResults.every(
+  (score) =>
+    score.melody.length === 1 &&
+    score.chords.length === 1 &&
+    score.melody[0].pitch.letter === 'C',
+);
 
 if (
   pitch.letter !== 'C' ||
@@ -148,7 +187,8 @@ if (
     Math.max(
       ...firstOrganEvent.leftHand.map((pitch) => Number(pitchHeight(pitch))),
     )
-  )
+  ) ||
+  !adaptersRoundTrip
 ) {
   throw new Error('ESM package import smoke test failed');
 }

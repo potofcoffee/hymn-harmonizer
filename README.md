@@ -2,7 +2,7 @@
 
 > Deterministic, explainable hymn and melody harmonization for guitar, organ, and voices.
 
-**Status: M5 organ arrangements implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, physically validated standard-tuning guitar shapes with capo and notation policies, bounded four-part SATB harmonization, and ergonomic organ layouts with manualiter and pedal profiles. Format adapters remain future work.
+**Status: M6 adapters implemented.** The library provides strict ESM TypeScript exports, spelled-pitch and exact-time primitives, validated melody and supplied chord inputs, deterministic guitar chord-symbol realization, major/minor key evidence, bounded ranked diatonic-triad progression search, physically validated standard-tuning guitar shapes with capo and notation policies, bounded four-part SATB harmonization, ergonomic organ layouts, and dependency-free ChordPro, ABC, MusicXML and MIDI round-trip adapters. Expanded musical languages remain future work.
 
 Hymn Harmonizer aims to be a reusable, platform-independent TypeScript library that takes a monophonic melody, optional chord hints and musical constraints, generates ranked harmonic progressions, and produces playable instrument-specific arrangements. The library is not tied to any hymnal, denomination, notation engine, website, or application.
 
@@ -70,6 +70,7 @@ This conceptual example does not describe the implemented API's exact input shap
 - [Algorithms](docs/algorithm.md)
 - [Style and instrument profiles](docs/style-profiles.md)
 - [Testing and acceptance](docs/testing.md)
+- [Format adapters](docs/adapters.md)
 - [Roadmap / Codex handoff](docs/roadmap.md)
 - [Research and dependency evaluation](docs/research.md)
 
@@ -272,6 +273,10 @@ if (result.status === 'success') {
 ```
 
 The `manualiter` profile never emits a pedal; `congregational` keeps the melody alone in the right hand, and `festive` allows richer manual voicings. Hand ranges and spans, melody position, chord-tone membership and pedal movement are hard ergonomic limits; impossible inputs return `unsatisfiable` diagnostics. Weights, profiles and limitations are specified in [ADR 0008](docs/adr/0008-organ-ergonomics.md). The M5 fixture verifies invariants only; no organist has played or reviewed it.
+
+### Format adapters
+
+`validateScoreDocument` wraps a title, melody, timed chords and optional key/meter hints. `exportChordPro`/`parseChordPro`, `exportAbc`/`parseAbc`, `exportMusicXml`/`parseMusicXml` and `exportMidi`/`parseMidi` round-trip that document on a shared 480-ticks-per-quarter grid. Parsers are bounded and reject DTDs, unknown entities, running MIDI status and malformed input; unrepresentable durations are rejected rather than rounded. See [docs/adapters.md](docs/adapters.md) and [ADR 0009](docs/adr/0009-adapter-boundary.md) for mappings, lossy fields, browser budgets and semver expectations. Fixtures verify format round trips only; no third-party validator or human review has been used.
 
 ## Licensing
 
